@@ -1,45 +1,31 @@
-# Submission
+# Read the Room
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+Track `ft-mistral` · Team lead @water-bear86 · Modal · Private draft, no public branch yet
 
-## Track
-
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
-
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We adapted `mistralai/Ministral-3-3B-Instruct-2512-BF16` with Halo LoRA to advise a human moderator. The same joke can be invited, unclear or unwelcome. We train on fictional conversations and test whether changing the preceding conversation changes the model's decision appropriately.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Stock averaged **1 of 24** complete groups and the adapter averaged **16 of 24**. Each group requires every reading to be correct. Both conditions used the same 59 cases on one H100, BF16, SDPA, prompts below 768 tokens, batch size 8 and greedy selection over A–D. The seeds vary batch order. We trained once with seed 127.
 
-## How to reproduce
+| Order seed | Stock | LoRA |
+| --- | ---: | ---: |
+| 127 | 1 | 16 |
+| 271 | 1 | 16 |
+| 419 | 1 | 16 |
+
+## Reproduce
+
+Follow the [recipe and setup](../experiments/read_the_room/README.md) to generate the training data and adapter first. The comparison uses one H100.
 
 ```bash
-# the one command from run.command in submission.yaml
+python experiments/read_the_room/score.py --adapter /mnt/room-run/adapter/checkpoint-148 --output /mnt/room-run/scores.json
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Sources and limits
 
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+The experiment uses the [Ministral checkpoint](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16) and [Discord's public guidance](https://discord.com/guidelines). We reused no other entrant's work. One author produced both splits. There are no private chats, independent human labels, live validation or automatic moderation. See the [full predictions](../experiments/read_the_room/pilot/scores.json).
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @water-bear86, 2026-12-01

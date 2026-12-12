@@ -1,0 +1,48 @@
+{
+  "train": {
+    "steps": 148,
+    "epochs": 2.0,
+    "length": 294,
+    "trainable": 4685824,
+    "losses": [
+      4.258285140991211,
+      0.8959482192993165,
+      0.26445057392120364,
+      0.1685321569442749,
+      0.13553197383880616,
+      0.21717557907104493,
+      0.14730536937713623,
+      0.051994609832763675,
+      0.0011335376650094986,
+      0.10332924127578735,
+      0.046095603704452516,
+      0.05032810568809509,
+      0.024542132019996644,
+      0.0011261506006121635
+    ]
+  },
+  "smoke": {
+    "steps": 3,
+    "epochs": 0.04054054054054054,
+    "length": 294,
+    "trainable": 4685824,
+    "losses": []
+  },
+  "training_sha256": "db3dfa509204c43c2a4397262bbd5fd6d8f125e9577384d46cc831aeb67733fc",
+  "revision": "ef287ce8b4b5f858eaf679e9d6402265beb8624f",
+  "adapter_sha256": "8b5e814492850184c2735a1ded84075565ee0713341c446d82978f4122b5ac7b",
+  "config_sha256": "334ece05dfecc351635a30f70cde5958978fa2a077f71a8034fc17a1fdf77328",
+  "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+  "seconds": 132.25,
+  "inputs": {
+    "sft.yaml": "9fb04bd27a1049552e16795bf3c2146ab356c44d722373cf5cd9dc71ee1f9e64",
+    "task.py": "68b9b2ebef0abec705c232271ccf5d5a82c63379ae521ee316a9cb157c28fb30",
+    "build.py": "4d732bc3eda510a8f8cb6c05387e0d97eb95a1ad432de8bda2a4e53cf683c6d8",
+    "test_room.py": "249f01e4184efdaa6a8be6a7710c876694a03a04c388584737fa617f16a5de11",
+    "evaluation.py": "fe53ab5e36c091d85ec4083d0ce5e6ac08416acec6e49220695997d0dbce1586",
+    "base.json": "fe9eb3ce90640588901c040f7a25974edaf7f653bc7ed9f7dc51eca8a233dba4",
+    "start.py": "1df5cd679ce695788be16ea887df9390ef968750c0adbc562495b0fd7ed56e69",
+    "token_check.py": "55a578c5eb7310b7b54f2717a84d9bef8267b84077a24dd67ec12b68405b6a8a"
+  },
+  "description": "Full run and smoke check wall time includes staging and integrity checks. Training and evaluation logs use separate clocks."
+}

@@ -1,0 +1,12 @@
+{
+  "train": {
+    "count": 294,
+    "max_prompt_tokens": 255,
+    "changed": 0
+  },
+  "evaluation": {
+    "count": 59,
+    "max_prompt_tokens": 265,
+    "changed": 0
+  }
+}
