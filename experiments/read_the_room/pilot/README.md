@@ -52,3 +52,7 @@ Only one of the 59 tuned decisions changed with batch order. In the **pressure**
 Transformers emitted a tokenizer warning. [Token checks](token-verification.json) found no differences between the original and alternate regex settings on any training or evaluation prompt, and no identical prompt across splits. These checks do not rule out semantic similarity. The [method and reproduction notes](../README.md) describe the controlled conditions.
 
 The next useful test is an independently written, moderator-labelled set of fictional cases. Include indirect threats to disclose private details, changed consent among friends, and reports quoting abuse. Shuffle the label mapping in a separate control to measure how much of the gain is learning the response format. Keep this pilot unchanged as a development reference. No automatic actions or public release are enabled.
+
+## Verification limits
+
+All five experiment tests and Ruff passed in the Halo image. An independent recount of all 354 recorded decisions matched the tables. The broader CPU convention suite against an archive of the unmodified Halo base finished with 748 passed, 34 failed, 19 errors and 4 skipped. A focused rerun confirmed that Modal lacks the peak-memory reset file, starts ephemeral ports below the test harness's reserved range, and lacked an unrelated Bailing MoE fixture in its offline cache. This sample does not explain every failing test. The suite remains unresolved. No framework tests were changed.
