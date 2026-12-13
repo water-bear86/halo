@@ -1,0 +1,32 @@
+{
+  "stock": {
+    "complete_groups_of_32": [
+      1,
+      1,
+      1
+    ],
+    "correct_of_80": [
+      20,
+      22,
+      22
+    ],
+    "complete_pairs_of_12": 0,
+    "general_of_24": 21,
+    "tied_rows_including_controls": 37
+  },
+  "challenger": {
+    "complete_groups_of_32": [
+      25,
+      25,
+      25
+    ],
+    "correct_of_80": [
+      73,
+      73,
+      73
+    ],
+    "complete_pairs_of_12": 12,
+    "general_of_24": 19,
+    "tied_rows_including_controls": 0
+  }
+}

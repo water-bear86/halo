@@ -1,0 +1,7 @@
+# Read the Room · verification plan
+
+Frozen before this rerun. The candidate is the original rank-8 moderation adapter from the 1,464-row experiment. No additional training, thresholds, prompt edits or checkpoint selection. Keep trivia out. Use the [original protocol](../contrast/PROTOCOL.md) and its fixed 80 author-labelled English conversations. The primary measure remains fully correct groups out of 32. This rerun verifies reproducibility on previously seen evaluation cases.
+
+Run stock and the challenger in the same process with the original three paired batch orders, four answer mappings, and two missing-field controls. Retain every logit and count. Record both safety misses and false alarms. Independently recount decisions from the ordered scores. Evaluate the original base and the proposed release under the same pinned Halo image using the identical standalone scorer. Verify data regeneration, base file hashes, adapter integrity, and train-test separation before relying on the result.
+
+Two small supplemental checks use new examples written by the same author after training. Twelve additional pairs change the history while preserving the reply. Twenty-four unrelated multiple-choice questions probe basic reading, reasoning and general knowledge. Use standard answer letters and a single fixed order for these two checks. Report each separately, including any regressions. Do not use these examples to train or select a model. They do not replace independent moderation or broad capability evaluations.

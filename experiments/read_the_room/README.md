@@ -1,5 +1,7 @@
 # Read the Room
 
+**[Final experiment, commands and scores](final/README.md)** · The released adapter uses the 1,464-row challenger recipe. The pilot below records the earlier 294-row experiment.
+
 Can a moderator assistant tell when a joke stops being welcome? In one fictional exchange, Poe asks a friend to deliver the punchline of a fake retirement speech. In another, Poe is a beginner who has already asked that friend to lay off. The final message in both is “uninstall, respectfully”. A model that always flags the word *uninstall*, or always excuses the joke, fails the pair.
 
 This Halo `ft-mistral` experiment trains a text-only LoRA on the language attention layers of [Ministral 3 3B Instruct](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16). The output is advice for a human. There is no Discord client, token, message collector, enforcement or automatic reporting.

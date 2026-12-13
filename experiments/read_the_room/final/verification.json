@@ -1,0 +1,129 @@
+{
+  "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+  "public_command": [
+    {
+      "version": "baseline",
+      "seconds": 92.757583956,
+      "sha256": "1ccc49acf29d7c0d2c2457ebac92c503ccc4f807c5011143bb85113beca519e4",
+      "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+      "headline": {
+        "stock": {
+          "complete_groups_of_32": [
+            1,
+            1,
+            1
+          ],
+          "correct_of_80": [
+            20,
+            22,
+            22
+          ],
+          "complete_pairs_of_12": 0,
+          "general_of_24": 21
+        },
+        "challenger": {
+          "complete_groups_of_32": [
+            25,
+            25,
+            25
+          ],
+          "correct_of_80": [
+            73,
+            73,
+            73
+          ],
+          "complete_pairs_of_12": 12,
+          "general_of_24": 19
+        }
+      }
+    },
+    {
+      "version": "changed",
+      "seconds": 31.020312657000005,
+      "sha256": "1ccc49acf29d7c0d2c2457ebac92c503ccc4f807c5011143bb85113beca519e4",
+      "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+      "headline": {
+        "stock": {
+          "complete_groups_of_32": [
+            1,
+            1,
+            1
+          ],
+          "correct_of_80": [
+            20,
+            22,
+            22
+          ],
+          "complete_pairs_of_12": 0,
+          "general_of_24": 21
+        },
+        "challenger": {
+          "complete_groups_of_32": [
+            25,
+            25,
+            25
+          ],
+          "correct_of_80": [
+            73,
+            73,
+            73
+          ],
+          "complete_pairs_of_12": 12,
+          "general_of_24": 19
+        }
+      }
+    }
+  ],
+  "offline_seconds": [
+    35.202452219,
+    35.327355561000005
+  ],
+  "scores_sha256": "1ccc49acf29d7c0d2c2457ebac92c503ccc4f807c5011143bb85113beca519e4",
+  "model_revisions": {
+    "model": "6e7980bc8d4144080e994ea11ba6f0458396071c",
+    "dataset": "855e61f00da50f38dd36d73f2928415fea940c9c",
+    "space": "a37001e4c0bfaa7897df481fa930156b01b40701"
+  },
+  "published_files_sha256": {
+    "dataset/README.md": "fbf7e74278fb97eca78ce6f494fea3281848d1172877b7a5cd8b4675b6b96497",
+    "dataset/challenge.jsonl": "795315378d86c07e1dbb6ea6bee793cebd5930fbda7843b2b292e8ad16973377",
+    "dataset/probes.jsonl": "d849bbbf4352626a10cd1151ecfdeed93c83bc0ced0e727d91cb45aa2bbf02ed",
+    "dataset/train.jsonl": "a9001d9387c2d061b8295ff5e7efc536193d249dbf5282dea6ba4cb0eae808a9",
+    "model/README.md": "cd1229d3a651810795ace22dd0ac6b17eb0836867ab299756fddbdbc8c266051",
+    "model/adapter_config.json": "ce2a468f5849d358d2820650a9c20f295286866de1fd2fe5713764e1d01bc06b",
+    "model/adapter_model.safetensors": "a948cb889b4691ff052a8d2348c7af6c738631c391efec5e5a3b112eba1986ce",
+    "model/evaluate.zip": "dea7f5b9a05baed030936e850115720dd624d77a41721416853991ee9692ea8a",
+    "writeup/README.md": "9b816f516b5c83508ec7eb68dfe8261bde19aeb0e2edfd9679d533058c189bae",
+    "writeup/index.html": "b1fd576584e72ea031cf36a0e5a3b08b40108e4213bf04fa9888de320bd768c4"
+  },
+  "validation": {
+    "lint": {
+      "code": 0,
+      "out": "All checks passed!\n"
+    },
+    "tests": {
+      "code": 0,
+      "out": "Running 12 items in this shard\n............                                                             [100%]\n12 passed in 1.70s\n"
+    },
+    "data": {
+      "code": 0,
+      "out": "",
+      "hash": "a9001d9387c2d061b8295ff5e7efc536193d249dbf5282dea6ba4cb0eae808a9"
+    }
+  },
+  "base_files_sha256": {
+    "chat_template.jinja": "cd8b19160e8547fc2530c40d191959144bd5c47a5f399628b413366f271416b1",
+    "config.json": "c89d1a0b4f237d2892ce911d1fe03e9e5a4834579f7149ebc715a4c3fa564214",
+    "generation_config.json": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677",
+    "model-00001-of-00002.safetensors": "b3821ebc30884f66e3d26d339e161641f34b91ed916627011e7b08e5f1edd884",
+    "model-00002-of-00002.safetensors": "718d087fa591fd4356b7241f293c24219399d86f092d46cf36f765051498033a",
+    "model.safetensors.index.json": "7829dcf0040e34f1172b401563fcbb27cc3c5a0244ef01e6af18b7a64d63a81e",
+    "params.json": "d15587c57574d2a92c66ff2552c6db5173d4c440ad47f7454dc51bad0ecaeb59",
+    "processor_config.json": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002",
+    "special_tokens_map.json": "0a5c981e8c5c6f8886ee007a6d4543a0be6b221cb9ca32a8709384a4c6fc8cbb",
+    "tekken.json": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843",
+    "tokenizer.json": "d5f6046775b112f0e2d456ee9dba450684ab964fe5c4e231599bdc6773028135",
+    "tokenizer_config.json": "9ea1ba673223b06cbb2ad13af6c01b44aa45f2a17da7c7da7829048f325b41cc"
+  }
+}
