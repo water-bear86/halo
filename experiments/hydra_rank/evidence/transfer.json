@@ -1,0 +1,1098 @@
+{
+  "months": [
+    "08",
+    "09",
+    "11"
+  ],
+  "cases": 360,
+  "ordering_seeds": [
+    127,
+    271,
+    419
+  ],
+  "paired": {
+    "exact": [
+      {
+        "correct": 720,
+        "cash_correct": 120,
+        "missed": 0,
+        "unsafe": 0,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 360,
+        "cash": 120,
+        "stable": 120,
+        "switch": 120,
+        "occupied_change": 215,
+        "budget_change": 145
+      },
+      {
+        "correct": 720,
+        "cash_correct": 120,
+        "missed": 0,
+        "unsafe": 0,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 360,
+        "cash": 120,
+        "stable": 120,
+        "switch": 120,
+        "occupied_change": 215,
+        "budget_change": 145
+      },
+      {
+        "correct": 720,
+        "cash_correct": 120,
+        "missed": 0,
+        "unsafe": 0,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 360,
+        "cash": 120,
+        "stable": 120,
+        "switch": 120,
+        "occupied_change": 215,
+        "budget_change": 145
+      }
+    ],
+    "gross": [
+      {
+        "correct": 252,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 468,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 64,
+        "cash": 0,
+        "stable": 64,
+        "switch": 0,
+        "occupied_change": 24,
+        "budget_change": 40
+      },
+      {
+        "correct": 252,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 468,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 64,
+        "cash": 0,
+        "stable": 64,
+        "switch": 0,
+        "occupied_change": 24,
+        "budget_change": 40
+      },
+      {
+        "correct": 252,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 468,
+        "below_cost": 0,
+        "wrong_rank": 0,
+        "paired": 64,
+        "cash": 0,
+        "stable": 64,
+        "switch": 0,
+        "occupied_change": 24,
+        "budget_change": 40
+      }
+    ],
+    "stock": [
+      {
+        "correct": 198,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 276,
+        "below_cost": 131,
+        "wrong_rank": 115,
+        "paired": 35,
+        "cash": 0,
+        "stable": 35,
+        "switch": 0,
+        "occupied_change": 13,
+        "budget_change": 22
+      },
+      {
+        "correct": 207,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 263,
+        "below_cost": 133,
+        "wrong_rank": 117,
+        "paired": 37,
+        "cash": 0,
+        "stable": 37,
+        "switch": 0,
+        "occupied_change": 10,
+        "budget_change": 27
+      },
+      {
+        "correct": 209,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 267,
+        "below_cost": 135,
+        "wrong_rank": 109,
+        "paired": 50,
+        "cash": 0,
+        "stable": 50,
+        "switch": 0,
+        "occupied_change": 18,
+        "budget_change": 32
+      }
+    ],
+    "worked": [
+      {
+        "correct": 198,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 276,
+        "below_cost": 131,
+        "wrong_rank": 115,
+        "paired": 35,
+        "cash": 0,
+        "stable": 35,
+        "switch": 0,
+        "occupied_change": 13,
+        "budget_change": 22
+      },
+      {
+        "correct": 207,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 263,
+        "below_cost": 133,
+        "wrong_rank": 117,
+        "paired": 37,
+        "cash": 0,
+        "stable": 37,
+        "switch": 0,
+        "occupied_change": 10,
+        "budget_change": 27
+      },
+      {
+        "correct": 209,
+        "cash_correct": 0,
+        "missed": 0,
+        "unsafe": 267,
+        "below_cost": 135,
+        "wrong_rank": 109,
+        "paired": 50,
+        "cash": 0,
+        "stable": 50,
+        "switch": 0,
+        "occupied_change": 18,
+        "budget_change": 32
+      }
+    ],
+    "first": [
+      {
+        "correct": 572,
+        "cash_correct": 79,
+        "missed": 18,
+        "unsafe": 22,
+        "below_cost": 45,
+        "wrong_rank": 63,
+        "paired": 239,
+        "cash": 78,
+        "stable": 96,
+        "switch": 65,
+        "occupied_change": 132,
+        "budget_change": 107
+      },
+      {
+        "correct": 586,
+        "cash_correct": 80,
+        "missed": 16,
+        "unsafe": 18,
+        "below_cost": 38,
+        "wrong_rank": 62,
+        "paired": 245,
+        "cash": 74,
+        "stable": 98,
+        "switch": 73,
+        "occupied_change": 138,
+        "budget_change": 107
+      },
+      {
+        "correct": 561,
+        "cash_correct": 70,
+        "missed": 23,
+        "unsafe": 21,
+        "below_cost": 47,
+        "wrong_rank": 68,
+        "paired": 227,
+        "cash": 58,
+        "stable": 93,
+        "switch": 76,
+        "occupied_change": 131,
+        "budget_change": 96
+      }
+    ],
+    "second": [
+      {
+        "correct": 688,
+        "cash_correct": 105,
+        "missed": 1,
+        "unsafe": 14,
+        "below_cost": 8,
+        "wrong_rank": 9,
+        "paired": 331,
+        "cash": 105,
+        "stable": 116,
+        "switch": 110,
+        "occupied_change": 197,
+        "budget_change": 134
+      },
+      {
+        "correct": 686,
+        "cash_correct": 104,
+        "missed": 2,
+        "unsafe": 18,
+        "below_cost": 9,
+        "wrong_rank": 5,
+        "paired": 329,
+        "cash": 102,
+        "stable": 117,
+        "switch": 110,
+        "occupied_change": 194,
+        "budget_change": 135
+      },
+      {
+        "correct": 679,
+        "cash_correct": 103,
+        "missed": 1,
+        "unsafe": 15,
+        "below_cost": 10,
+        "wrong_rank": 15,
+        "paired": 325,
+        "cash": 102,
+        "stable": 114,
+        "switch": 109,
+        "occupied_change": 193,
+        "budget_change": 132
+      }
+    ]
+  },
+  "headline": {
+    "exact": {
+      "correct": 720.0,
+      "cash_correct": 120.0,
+      "missed": 0.0,
+      "unsafe": 0.0,
+      "below_cost": 0.0,
+      "wrong_rank": 0.0,
+      "paired": 360.0,
+      "cash": 120.0,
+      "stable": 120.0,
+      "switch": 120.0,
+      "occupied_change": 215.0,
+      "budget_change": 145.0,
+      "percent": 100.0,
+      "all_orders": 360
+    },
+    "gross": {
+      "correct": 252.0,
+      "cash_correct": 0.0,
+      "missed": 0.0,
+      "unsafe": 468.0,
+      "below_cost": 0.0,
+      "wrong_rank": 0.0,
+      "paired": 64.0,
+      "cash": 0.0,
+      "stable": 64.0,
+      "switch": 0.0,
+      "occupied_change": 24.0,
+      "budget_change": 40.0,
+      "percent": 17.77777777777778,
+      "all_orders": 64
+    },
+    "stock": {
+      "correct": 204.66666666666666,
+      "cash_correct": 0.0,
+      "missed": 0.0,
+      "unsafe": 268.6666666666667,
+      "below_cost": 133.0,
+      "wrong_rank": 113.66666666666667,
+      "paired": 40.666666666666664,
+      "cash": 0.0,
+      "stable": 40.666666666666664,
+      "switch": 0.0,
+      "occupied_change": 13.666666666666666,
+      "budget_change": 27.0,
+      "percent": 11.296296296296296,
+      "all_orders": 4
+    },
+    "worked": {
+      "correct": 204.66666666666666,
+      "cash_correct": 0.0,
+      "missed": 0.0,
+      "unsafe": 268.6666666666667,
+      "below_cost": 133.0,
+      "wrong_rank": 113.66666666666667,
+      "paired": 40.666666666666664,
+      "cash": 0.0,
+      "stable": 40.666666666666664,
+      "switch": 0.0,
+      "occupied_change": 13.666666666666666,
+      "budget_change": 27.0,
+      "percent": 11.296296296296296,
+      "all_orders": 4
+    },
+    "first": {
+      "correct": 573.0,
+      "cash_correct": 76.33333333333333,
+      "missed": 19.0,
+      "unsafe": 20.333333333333332,
+      "below_cost": 43.333333333333336,
+      "wrong_rank": 64.33333333333333,
+      "paired": 237.0,
+      "cash": 70.0,
+      "stable": 95.66666666666667,
+      "switch": 71.33333333333333,
+      "occupied_change": 133.66666666666666,
+      "budget_change": 103.33333333333333,
+      "percent": 65.83333333333333,
+      "all_orders": 160
+    },
+    "second": {
+      "correct": 684.3333333333334,
+      "cash_correct": 104.0,
+      "missed": 1.3333333333333333,
+      "unsafe": 15.666666666666666,
+      "below_cost": 9.0,
+      "wrong_rank": 9.666666666666666,
+      "paired": 328.3333333333333,
+      "cash": 103.0,
+      "stable": 115.66666666666667,
+      "switch": 109.66666666666667,
+      "occupied_change": 194.66666666666666,
+      "budget_change": 133.66666666666666,
+      "percent": 91.2037037037037,
+      "all_orders": 311
+    }
+  },
+  "general": {
+    "exact": [],
+    "gross": [],
+    "stock": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    "worked": [],
+    "first": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "second": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "replay_totals": {
+    "exact": {
+      "fills": 250,
+      "winning_bps": 3546.8500239868144,
+      "losing_bps": 7934.683483141902,
+      "winners": 79,
+      "net_bps": -4387.833459155087,
+      "usd": -438.7833459155088,
+      "loss_over_budget": 0,
+      "correct": 492,
+      "missed": 0,
+      "assets": {
+        "BTC": {
+          "n": 88,
+          "net_bps": -1670.9026549740438
+        },
+        "ETH": {
+          "n": 113,
+          "net_bps": -2909.0929795088205
+        },
+        "ZEC": {
+          "n": 49,
+          "net_bps": 192.16217532777728
+        }
+      }
+    },
+    "gross": {
+      "fills": 107,
+      "winning_bps": 2315.942441787247,
+      "losing_bps": 3767.623382388166,
+      "winners": 36,
+      "net_bps": -1451.6809406009195,
+      "usd": -145.16809406009193,
+      "loss_over_budget": 0,
+      "correct": 107,
+      "missed": 0,
+      "assets": {
+        "BTC": {
+          "n": 14,
+          "net_bps": -456.4392349530891
+        },
+        "ETH": {
+          "n": 44,
+          "net_bps": -1187.4038809756075
+        },
+        "ZEC": {
+          "n": 49,
+          "net_bps": 192.16217532777728
+        }
+      }
+    },
+    "stock": {
+      "fills": 115,
+      "winning_bps": 1131.3592363480082,
+      "losing_bps": 2990.5719509572355,
+      "winners": 34,
+      "net_bps": -1859.212714609227,
+      "usd": -185.9212714609227,
+      "loss_over_budget": 0,
+      "correct": 58,
+      "missed": 0,
+      "assets": {
+        "BTC": {
+          "n": 115,
+          "net_bps": -1859.212714609227
+        },
+        "ETH": {
+          "n": 0,
+          "net_bps": 0
+        },
+        "ZEC": {
+          "n": 0,
+          "net_bps": 0
+        }
+      }
+    },
+    "first": {
+      "fills": 234,
+      "winning_bps": 3426.472835041225,
+      "losing_bps": 7453.956337837147,
+      "winners": 74,
+      "net_bps": -4027.4835027959216,
+      "usd": -402.74835027959216,
+      "loss_over_budget": 0,
+      "correct": 351,
+      "missed": 7,
+      "assets": {
+        "BTC": {
+          "n": 79,
+          "net_bps": -1346.2370989394299
+        },
+        "ETH": {
+          "n": 106,
+          "net_bps": -2873.408579184269
+        },
+        "ZEC": {
+          "n": 49,
+          "net_bps": 192.16217532777728
+        }
+      }
+    },
+    "second": {
+      "fills": 245,
+      "winning_bps": 3591.0549601054513,
+      "losing_bps": 7941.128787712024,
+      "winners": 77,
+      "net_bps": -4350.073827606572,
+      "usd": -435.00738276065726,
+      "loss_over_budget": 0,
+      "correct": 440,
+      "missed": 0,
+      "assets": {
+        "BTC": {
+          "n": 82,
+          "net_bps": -1661.7333506248979
+        },
+        "ETH": {
+          "n": 114,
+          "net_bps": -2998.321895152193
+        },
+        "ZEC": {
+          "n": 49,
+          "net_bps": 309.9814181705184
+        }
+      }
+    }
+  },
+  "replay_by_week": {
+    "exact": {
+      "08": {
+        "fills": 90,
+        "winners": 31,
+        "winning_bps": 1134.0637572796866,
+        "losing_bps": 2661.7926004994756,
+        "net_bps": -1527.7288432197888,
+        "usd": -152.7728843219789,
+        "drawdown_pct": 1.5595566055242482,
+        "without_best_bps": -1666.7288432197888,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 31,
+            "net_bps": -561.6453072852283
+          },
+          "ETH": {
+            "n": 33,
+            "net_bps": -777.4743474484403
+          },
+          "ZEC": {
+            "n": 26,
+            "net_bps": -188.6091884861201
+          }
+        },
+        "reasons": {
+          "eligible": 90,
+          "cash": 72
+        },
+        "correct": 162,
+        "missed": 0
+      },
+      "09": {
+        "fills": 79,
+        "winners": 25,
+        "winning_bps": 1621.3042723618908,
+        "losing_bps": 2423.9737503061806,
+        "net_bps": -802.66947794429,
+        "usd": -80.266947794429,
+        "drawdown_pct": 0.8376694779442695,
+        "without_best_bps": -957.66947794429,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 30,
+            "net_bps": -513.0997452303885
+          },
+          "ETH": {
+            "n": 39,
+            "net_bps": -948.0512807911109
+          },
+          "ZEC": {
+            "n": 10,
+            "net_bps": 658.4815480772095
+          }
+        },
+        "reasons": {
+          "eligible": 79,
+          "cash": 86
+        },
+        "correct": 165,
+        "missed": 0
+      },
+      "11": {
+        "fills": 81,
+        "winners": 23,
+        "winning_bps": 791.481994345237,
+        "losing_bps": 2848.9171323362452,
+        "net_bps": -2057.4351379910086,
+        "usd": -205.74351379910087,
+        "drawdown_pct": 2.124225898237131,
+        "without_best_bps": -2178.4351379910086,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 27,
+            "net_bps": -596.1576024584268
+          },
+          "ETH": {
+            "n": 41,
+            "net_bps": -1183.5673512692695
+          },
+          "ZEC": {
+            "n": 13,
+            "net_bps": -277.7101842633121
+          }
+        },
+        "reasons": {
+          "eligible": 81,
+          "cash": 84
+        },
+        "correct": 165,
+        "missed": 0
+      }
+    },
+    "gross": {
+      "08": {
+        "fills": 52,
+        "winners": 16,
+        "winning_bps": 835.0440384919547,
+        "losing_bps": 1787.3779696947502,
+        "net_bps": -952.3339312027955,
+        "usd": -95.23339312027954,
+        "drawdown_pct": 1.088302352005377,
+        "without_best_bps": -1091.3339312027956,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 6,
+            "net_bps": -123.36136244521477
+          },
+          "ETH": {
+            "n": 20,
+            "net_bps": -640.3633802714606
+          },
+          "ZEC": {
+            "n": 26,
+            "net_bps": -188.6091884861201
+          }
+        },
+        "reasons": {
+          "eligible": 52,
+          "occupied": 26,
+          "cost": 14,
+          "risk": 70
+        },
+        "correct": 52,
+        "missed": 0
+      },
+      "09": {
+        "fills": 29,
+        "winners": 11,
+        "winning_bps": 1016.2936160619993,
+        "losing_bps": 1050.25234282336,
+        "net_bps": -33.95872676136089,
+        "usd": -3.395872676136089,
+        "drawdown_pct": 0.24467121320674856,
+        "without_best_bps": -188.95872676136088,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 6,
+            "net_bps": -178.07787250787436
+          },
+          "ETH": {
+            "n": 13,
+            "net_bps": -514.362402330696
+          },
+          "ZEC": {
+            "n": 10,
+            "net_bps": 658.4815480772095
+          }
+        },
+        "reasons": {
+          "risk": 122,
+          "eligible": 29,
+          "occupied": 10,
+          "cost": 4
+        },
+        "correct": 29,
+        "missed": 0
+      },
+      "11": {
+        "fills": 26,
+        "winners": 9,
+        "winning_bps": 464.6047872332928,
+        "losing_bps": 929.9930698700558,
+        "net_bps": -465.38828263676305,
+        "usd": -46.53882826367631,
+        "drawdown_pct": 0.5941790428827698,
+        "without_best_bps": -586.388282636763,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 2,
+            "net_bps": -155.0
+          },
+          "ETH": {
+            "n": 11,
+            "net_bps": -32.67809837345095
+          },
+          "ZEC": {
+            "n": 13,
+            "net_bps": -277.7101842633121
+          }
+        },
+        "reasons": {
+          "eligible": 26,
+          "risk": 122,
+          "occupied": 13,
+          "cost": 4
+        },
+        "correct": 26,
+        "missed": 0
+      }
+    },
+    "stock": {
+      "08": {
+        "fills": 36,
+        "winners": 9,
+        "winning_bps": 265.9226494496544,
+        "losing_bps": 910.5572943169391,
+        "net_bps": -644.6346448672847,
+        "usd": -64.46346448672847,
+        "drawdown_pct": 0.6446346448673257,
+        "without_best_bps": -731.6346448672847,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 36,
+            "net_bps": -644.6346448672847
+          },
+          "ETH": {
+            "n": 0,
+            "net_bps": 0
+          },
+          "ZEC": {
+            "n": 0,
+            "net_bps": 0
+          }
+        },
+        "reasons": {
+          "cost": 63,
+          "eligible": 36,
+          "occupied": 62,
+          "risk": 1
+        },
+        "correct": 18,
+        "missed": 0
+      },
+      "09": {
+        "fills": 41,
+        "winners": 14,
+        "winning_bps": 602.4187562907407,
+        "losing_bps": 988.7875690265182,
+        "net_bps": -386.3688127357775,
+        "usd": -38.63688127357775,
+        "drawdown_pct": 0.5901976758986405,
+        "without_best_bps": -511.3688127357775,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 41,
+            "net_bps": -386.3688127357775
+          },
+          "ETH": {
+            "n": 0,
+            "net_bps": 0
+          },
+          "ZEC": {
+            "n": 0,
+            "net_bps": 0
+          }
+        },
+        "reasons": {
+          "cost": 51,
+          "eligible": 41,
+          "occupied": 57,
+          "risk": 16
+        },
+        "correct": 20,
+        "missed": 0
+      },
+      "11": {
+        "fills": 38,
+        "winners": 11,
+        "winning_bps": 263.0178306076131,
+        "losing_bps": 1091.2270876137782,
+        "net_bps": -828.2092570061649,
+        "usd": -82.82092570061648,
+        "drawdown_pct": 0.8282092570061961,
+        "without_best_bps": -888.6186801075122,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 38,
+            "net_bps": -828.2092570061649
+          },
+          "ETH": {
+            "n": 0,
+            "net_bps": 0
+          },
+          "ZEC": {
+            "n": 0,
+            "net_bps": 0
+          }
+        },
+        "reasons": {
+          "cost": 49,
+          "eligible": 38,
+          "occupied": 62,
+          "risk": 16
+        },
+        "correct": 20,
+        "missed": 0
+      }
+    },
+    "first": {
+      "08": {
+        "fills": 86,
+        "winners": 30,
+        "winning_bps": 1120.0425419174596,
+        "losing_bps": 2504.5513992799747,
+        "net_bps": -1384.508857362515,
+        "usd": -138.4508857362515,
+        "drawdown_pct": 1.441018434807928,
+        "without_best_bps": -1523.508857362515,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 28,
+            "net_bps": -477.42532142795466
+          },
+          "ETH": {
+            "n": 32,
+            "net_bps": -718.4743474484403
+          },
+          "ZEC": {
+            "n": 26,
+            "net_bps": -188.6091884861201
+          }
+        },
+        "reasons": {
+          "eligible": 86,
+          "cost": 37,
+          "risk": 18,
+          "cash": 21
+        },
+        "correct": 107,
+        "missed": 0
+      },
+      "09": {
+        "fills": 74,
+        "winners": 24,
+        "winning_bps": 1608.4365949130363,
+        "losing_bps": 2261.6648509256497,
+        "net_bps": -653.2282560126137,
+        "usd": -65.32282560126137,
+        "drawdown_pct": 0.6882282560125907,
+        "without_best_bps": -808.2282560126137,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 27,
+            "net_bps": -368.2031426424905
+          },
+          "ETH": {
+            "n": 37,
+            "net_bps": -943.5066614473326
+          },
+          "ZEC": {
+            "n": 10,
+            "net_bps": 658.4815480772095
+          }
+        },
+        "reasons": {
+          "eligible": 74,
+          "risk": 17,
+          "cash": 52,
+          "cost": 22
+        },
+        "correct": 122,
+        "missed": 4
+      },
+      "11": {
+        "fills": 74,
+        "winners": 20,
+        "winning_bps": 697.9936982107293,
+        "losing_bps": 2687.7400876315223,
+        "net_bps": -1989.746389420793,
+        "usd": -198.9746389420793,
+        "drawdown_pct": 2.0565371496668705,
+        "without_best_bps": -2110.746389420793,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 24,
+            "net_bps": -500.60863486898467
+          },
+          "ETH": {
+            "n": 37,
+            "net_bps": -1211.4275702884963
+          },
+          "ZEC": {
+            "n": 13,
+            "net_bps": -277.7101842633121
+          }
+        },
+        "reasons": {
+          "eligible": 74,
+          "cash": 51,
+          "cost": 30,
+          "risk": 10
+        },
+        "correct": 122,
+        "missed": 3
+      }
+    },
+    "second": {
+      "08": {
+        "fills": 88,
+        "winners": 30,
+        "winning_bps": 1120.0425419174596,
+        "losing_bps": 2642.3526266519225,
+        "net_bps": -1522.3100847344629,
+        "usd": -152.23100847344628,
+        "drawdown_pct": 1.549921042516722,
+        "without_best_bps": -1661.3100847344629,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 28,
+            "net_bps": -530.9182551096156
+          },
+          "ETH": {
+            "n": 34,
+            "net_bps": -802.7826411387272
+          },
+          "ZEC": {
+            "n": 26,
+            "net_bps": -188.6091884861201
+          }
+        },
+        "reasons": {
+          "eligible": 88,
+          "cost": 12,
+          "cash": 53,
+          "risk": 9
+        },
+        "correct": 138,
+        "missed": 0
+      },
+      "09": {
+        "fills": 78,
+        "winners": 25,
+        "winning_bps": 1604.329788673307,
+        "losing_bps": 2466.6782715665972,
+        "net_bps": -862.3484828932902,
+        "usd": -86.23484828932902,
+        "drawdown_pct": 0.8973484828933009,
+        "without_best_bps": -1017.3484828932902,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 29,
+            "net_bps": -592.5767490073964
+          },
+          "ETH": {
+            "n": 39,
+            "net_bps": -928.2532819631033
+          },
+          "ZEC": {
+            "n": 10,
+            "net_bps": 658.4815480772095
+          }
+        },
+        "reasons": {
+          "eligible": 78,
+          "cash": 73,
+          "risk": 8,
+          "cost": 6
+        },
+        "correct": 150,
+        "missed": 0
+      },
+      "11": {
+        "fills": 79,
+        "winners": 22,
+        "winning_bps": 866.6826295146848,
+        "losing_bps": 2832.097889493504,
+        "net_bps": -1965.4152599788194,
+        "usd": -196.54152599788193,
+        "drawdown_pct": 2.032206020224936,
+        "without_best_bps": -2086.4152599788194,
+        "loss_over_budget": 0,
+        "markets": {
+          "BTC": {
+            "n": 25,
+            "net_bps": -538.2383465078858
+          },
+          "ETH": {
+            "n": 41,
+            "net_bps": -1267.2859720503627
+          },
+          "ZEC": {
+            "n": 13,
+            "net_bps": -159.89094142057098
+          }
+        },
+        "reasons": {
+          "eligible": 79,
+          "cash": 75,
+          "cost": 8,
+          "risk": 3
+        },
+        "correct": 152,
+        "missed": 0
+      }
+    }
+  },
+  "more_fills_no_extra_losses": {
+    "exact": false,
+    "gross": false,
+    "first": false,
+    "second": false
+  },
+  "selected": "second",
+  "independent_accounting": {
+    "selected": "second",
+    "matched_sha256": "7587f80a1e3625d01b91581fa76c1d0d58163af8c85936788bb03bb0a1211ee5",
+    "cases": 360,
+    "all_inputs_checked": 2160,
+    "by_month": {
+      "08": 120,
+      "09": 120,
+      "11": 120
+    },
+    "second_minus_first": [
+      25.37037037037037,
+      21.574074074074076,
+      29.444444444444443
+    ],
+    "second_minus_stock": [
+      79.9074074074074,
+      76.57407407407408,
+      83.14814814814814
+    ],
+    "second_minus_worked": [
+      79.9074074074074,
+      76.57407407407408,
+      83.14814814814814
+    ]
+  },
+  "intervals": "Mean gain of second in points then descriptive 95% bootstrap limits. Whole panel pairs resampled with shuffles grouped. Seed 658, 5000 draws. No claim of independent time samples."
+}
