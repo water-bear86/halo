@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -14,6 +15,21 @@ from tickets import LABELS
 def parse_answer(message):
     """Only a single letter is valid. An empty Gemma thought header carries no answer."""
     return message.strip().removeprefix("<|channel>thought\n<channel|>").strip()
+
+
+def normalized(message):
+    """Accept whitespace differences inside an otherwise empty header. Retain no generated text."""
+    message = message.strip()
+    match = re.fullmatch(r"<\|channel>thought\s*<channel\|>\s*([ABCD])", message)
+    if match:
+        return match[1], "empty_header"
+    if len(message) == 1 and message in LABELS:
+        return message, "letter"
+    if "<|channel>" in message:
+        return "?", "other_header"
+    if re.match(r"^[ABCD]\b", message):
+        return "?", "letter_with_more_text"
+    return "?", "other_response"
 
 
 def score(predictions, expected):
@@ -36,6 +52,8 @@ def score(predictions, expected):
 def generate(gemma, items):
     tok = gemma.processor.tokenizer
     predictions = []
+    adjusted = []
+    patterns = Counter()
     ends = gemma.model.generation_config.eos_token_id
     ids = [ends] if isinstance(ends, int) else ends
     for start in range(0, len(items), 16):
@@ -45,9 +63,13 @@ def generate(gemma, items):
         )
         for row in output[:, prompt.input_ids.size(1) :].tolist():
             end = next((i for i, x in enumerate(row) if x in ids), None)
-            answer = parse_answer(tok.decode(row[:end], skip_special_tokens=False))
+            decoded = tok.decode(row[:end], skip_special_tokens=False)
+            answer = parse_answer(decoded)
+            value, kind = normalized(decoded) if end is not None else ("?", "missing_end")
+            adjusted.append(value)
+            patterns[kind] += 1
             predictions.append(answer if end is not None and len(answer) == 1 and answer in LABELS else "?")
-    return predictions
+    return predictions, adjusted, dict(patterns)
 
 
 def main():
@@ -67,7 +89,10 @@ def main():
         if arm == "second":
             gemma.attach(args.second)
         torch.manual_seed(127)
-        result[arm] = score(generate(gemma, items), expected)
+        original, adjusted, patterns = generate(gemma, items)
+        result[arm] = score(original, expected)
+        result[arm]["normalized"] = score(adjusted, expected)
+        result[arm]["patterns"] = patterns
     with args.output.open("x") as f:
         json.dump(result, f, allow_nan=False, indent=2)
 

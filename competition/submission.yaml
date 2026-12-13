@@ -34,7 +34,7 @@ partner_tracks: ["modal"]
 title: "HYDRA-G4 | Ranking paper trades under changing risk limits"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "We trained Gemma to choose BTC, ETH, ZEC or cash under changing risk limits. A second adapter improved both decisions in a pair after paired training. All three historical replay weeks lost money."
+description: "We trained Gemma to choose BTC, ETH, ZEC or cash under changing risk limits. Adding examples where one constraint changes helped Gemma revise its choice. All three historical replay weeks lost money."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -75,7 +75,7 @@ result:
   value: 91.2037037037037
   repeats: 3
   seed: 127
-  conditions: "360 paired scenarios from three months of Binance 15m summaries. Orderings 127, 271, 419. Both decisions must be correct. Greedy A-D with FP32 output projection, BF16 Gemma, batch 16. Each adapter trained once with seed 127. Stock picked A on every panel input. Orders sampled with replacement across seeds."
+  conditions: "360 paired scenarios from three months of Binance 15m summaries. Orderings 127, 271, 419. Both decisions must be correct. Of 1080 presentations stock solved 122 and tuned solved 985. Greedy A-D with FP32 output projection, BF16 Gemma, batch 16. Each adapter trained once with seed 127. Stock picked A on every panel input. Orders sampled with replacement across seeds."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -158,8 +158,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["experiments/hydra_rank/evidence"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private staging only. Both clean archives used the same locally staged artifacts. The second adapter was selected on this panel. All comparison arms and the first development study remain in evidence. The release links and post are pending."
-limitations: "The task measures policy adherence to supplied forecasts. An exact rule solves it perfectly. Model selection used the panel. The Binance spot proxy omits borrow, depth and funding. The wider Halo CPU suite has unresolved failures."
+notes: "Private staging only. Both clean archives used the same locally staged artifacts. The second adapter was selected on this panel. The evidence includes the first study and subsequent checks of generation and all six orderings on separate dates. The release links and post are pending."
+limitations: "Stock chose A throughout the main panel. The task measures policy adherence to supplied forecasts. An exact rule solves it perfectly. Model selection used the panel. The Binance spot proxy omits borrow, depth and funding. The wider Halo CPU suite has unresolved failures."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

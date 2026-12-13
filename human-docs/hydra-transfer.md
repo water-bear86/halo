@@ -25,3 +25,21 @@ For the decision panel, require distinct gross forecasts and an initially eligib
 The second adapter passed the three selection criteria. Its weights and the comparison command stay fixed. Stock chose A for all 2,160 prompts even when given a worked example. A separate check repeats the identical prompts with unrestricted greedy vocabulary, stopping after at most 12 tokens. Count a response only if it ends and contains just the requested letter after whitespace and an optional empty thought header. There is no credit for a partial or invalid reply.
 
 The three draws repeat an order for 145 scenarios. For an additional test of the frozen choice, take every complete hour of day 29 through the end of each of the same three months, in UTC. Require no overlap of two tickets with a training or selection menu. Begin with an empty portfolio and a cap of 100 bps. On odd decision hours lower the cap to 60. On even hours mark the original winner occupied, cycling markets when cash already won. Resolve the intervention before shuffling. Preserve ties and initially empty choices. Check all six permutations without replacement. Include stock, both adapters, the exact rule, a gross-only chooser and one that checks costs and holdings but ignores stops. Report every eligible hour and also the subset that started with an available trade. No choice of model, fit, forecast or execution change will depend on either diagnostic.
+
+## Results
+
+The second adapter solved 985 of 1,080 paired presentations, versus 711 for the first and 122 for stock. It solved all three draws on 311 of 360 cases. At least one asset order repeated across draws in 145 cases. The model selection used this panel.
+
+On the [additional unused hours](../experiments/hydra_rank/evidence/six-orders.json), the second adapter solved all six orders for 121 of 166 hours, including 65 of 86 hours that began with an eligible trade. The first solved 31 and stock solved none. Always holding cash solves 80 hours because the intervention only removes choices. The exact rule solves all 166.
+
+With [ordinary greedy generation](../experiments/hydra_rank/evidence/response-format.json), stock did not finish within 12 tokens on any of the 2,160 requests. This budget cannot measure stock’s ability given longer answers. The second adapter returned a complete single letter on all of them and solved 989 of 1,080 pairs. A second pass reproduced the strict scores and checked spacing in empty response headers. The result was unchanged.
+
+The three-week replay failed the original economic goal. The second adapter made 245 fills and lost $435.01. Stock made 115 and lost $185.92. The exact rule lost $438.78. All three arms lost money each week. [Full selection and replay record](../experiments/hydra_rank/evidence/transfer.json)
+
+To repeat the additional checks in the Halo image, use the public-data bundle at `$BUNDLE` with fresh output paths. The original comparison remains the command in the manifest.
+
+```bash
+python experiments/hydra_rank/generation.py --panel "$BUNDLE/dataset/transfer.jsonl" --second "$BUNDLE/model/second" --output /tmp/hydra-native.json
+python experiments/hydra_rank/six_orders.py --source "$BUNDLE/dataset/source" --first "$BUNDLE/model/first" --second "$BUNDLE/model/second" --folder /tmp/hydra-exhaustive
+python experiments/hydra_rank/stress.py --adapter "$BUNDLE/model/second" --output /tmp/hydra-second-paths.json
+```
