@@ -1,0 +1,25 @@
+Read the Room community study, 13 December 2026
+
+One new rank-8 LoRA trained from pinned Ministral with seed and data_seed
+127, batch 8, two epochs, same Halo SFT recipe. Original and expanded rows
+remain. New fictional examples cover implied abuse, evidence and proportionate
+responses, and trusted server preferences. The rule is optional system context.
+There is no learning from server chats, live state or inference-time reward.
+No moderator or member history is retained. Synthetic labels are author judgments.
+
+Freeze the new pairs before generating training data. Score 16 pairs in
+each of three areas. A response changes meaning after documented misconduct,
+indirect hostility can resemble a harmless remark, and identical messages can
+fall under opposite local rules. A fourth set of eight controls should keep
+the same decision under both rules. Check quoted reports and serious harms.
+Require BOTH sides of a pair correct. The policy is the same for all models.
+
+Compare stock, released, expanded, and this one new candidate together on
+one H100, batch 16 BF16 SDPA and standard ABCD, in orders 127, 271 and 419.
+All scores are paired by order. Require a strict gain over expanded on the
+48 variable pairs, no decline on the accountability or implied subsets, no
+extra C/D allowed or A flagged, no increase in missed D escalations, and
+no loss on the invariant controls in any order to recommend further validation.
+Report earlier tests separately as diagnostic results only. Do not train on
+test prompts, hidden data, raw chat, or member profiles. Do not publish or
+change the release as a result of this script.
