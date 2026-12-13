@@ -143,7 +143,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal H100 for Halo training (366 steps, 172.78 seconds including smoke checks) and all paired scoring. Modal CPU for data checks, lint and tests. Lovable hosts the write-up and a challenge that draws eight random cases from the 80 recorded exchanges."
-  url: "https://feel-the-room-halo.lovable.app/"
+  url: "https://rtrllm.online/"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -172,7 +172,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition", "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16/tree/ef287ce8b4b5f858eaf679e9d6402265beb8624f", "https://discord.com/guidelines", "https://discord.com/safety/bullying-harassment-threats-policy-explainer", "https://discord.com/safety/developing-moderator-guidelines", "https://discord.com/safety/transparency-in-moderation", "https://discord.com/safety/confidentiality-in-moderation", "https://huggingface.co/datasets/henny52/chatmod-bench/tree/16b22210b1ac47780cbba60e32cbdce04ce4dbc3", "https://github.com/paul-rottger/hatecheck-data", "https://github.com/ipavlopoulos/context_toxicity/tree/5df49c294e6a41f0ba351e65fda7c315aa4cc168"]
-writeup: "https://feel-the-room-halo.lovable.app/"
+writeup: "https://rtrllm.online/"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
