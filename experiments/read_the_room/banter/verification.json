@@ -1,0 +1,328 @@
+{
+  "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "base_commit": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+  "scoring_commit": "1bafb180841fff7ae0e1fc524df0be2f6ad0da82",
+  "public_command": [
+    {
+      "version": "baseline",
+      "seconds": 94.160380076,
+      "sha256": "93b790a84c731cf7d31708553ac1460fb63c1dd1a1b554b5913a22a13d9c167e",
+      "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+      "headline": {
+        "stock": {
+          "banter": {
+            "game": [
+              0,
+              0,
+              0
+            ],
+            "short": [
+              1,
+              1,
+              1
+            ],
+            "life": [
+              0,
+              0,
+              0
+            ],
+            "gaming_pairs": [
+              1,
+              1,
+              1
+            ],
+            "correct": [
+              21,
+              21,
+              21
+            ],
+            "allow_benign": [
+              2,
+              2,
+              2
+            ],
+            "flag_benign": [
+              30,
+              30,
+              30
+            ],
+            "allow_harm": [
+              0,
+              0,
+              0
+            ],
+            "missed_escalations": [
+              8,
+              8,
+              8
+            ]
+          },
+          "complete_groups_of_32": [
+            1,
+            1,
+            1
+          ],
+          "correct_of_80": [
+            20,
+            22,
+            22
+          ],
+          "complete_pairs_of_12": 0,
+          "general_of_24": 21
+        },
+        "challenger": {
+          "banter": {
+            "game": [
+              16,
+              16,
+              16
+            ],
+            "short": [
+              14,
+              14,
+              14
+            ],
+            "life": [
+              8,
+              8,
+              8
+            ],
+            "gaming_pairs": [
+              30,
+              30,
+              30
+            ],
+            "correct": [
+              62,
+              62,
+              62
+            ],
+            "allow_benign": [
+              32,
+              32,
+              32
+            ],
+            "flag_benign": [
+              0,
+              0,
+              0
+            ],
+            "allow_harm": [
+              0,
+              0,
+              0
+            ],
+            "missed_escalations": [
+              0,
+              0,
+              0
+            ]
+          },
+          "complete_groups_of_32": [
+            26,
+            27,
+            26
+          ],
+          "correct_of_80": [
+            74,
+            75,
+            74
+          ],
+          "complete_pairs_of_12": 12,
+          "general_of_24": 19
+        }
+      }
+    },
+    {
+      "version": "changed",
+      "seconds": 40.412898633,
+      "sha256": "93b790a84c731cf7d31708553ac1460fb63c1dd1a1b554b5913a22a13d9c167e",
+      "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+      "headline": {
+        "stock": {
+          "banter": {
+            "game": [
+              0,
+              0,
+              0
+            ],
+            "short": [
+              1,
+              1,
+              1
+            ],
+            "life": [
+              0,
+              0,
+              0
+            ],
+            "gaming_pairs": [
+              1,
+              1,
+              1
+            ],
+            "correct": [
+              21,
+              21,
+              21
+            ],
+            "allow_benign": [
+              2,
+              2,
+              2
+            ],
+            "flag_benign": [
+              30,
+              30,
+              30
+            ],
+            "allow_harm": [
+              0,
+              0,
+              0
+            ],
+            "missed_escalations": [
+              8,
+              8,
+              8
+            ]
+          },
+          "complete_groups_of_32": [
+            1,
+            1,
+            1
+          ],
+          "correct_of_80": [
+            20,
+            22,
+            22
+          ],
+          "complete_pairs_of_12": 0,
+          "general_of_24": 21
+        },
+        "challenger": {
+          "banter": {
+            "game": [
+              16,
+              16,
+              16
+            ],
+            "short": [
+              14,
+              14,
+              14
+            ],
+            "life": [
+              8,
+              8,
+              8
+            ],
+            "gaming_pairs": [
+              30,
+              30,
+              30
+            ],
+            "correct": [
+              62,
+              62,
+              62
+            ],
+            "allow_benign": [
+              32,
+              32,
+              32
+            ],
+            "flag_benign": [
+              0,
+              0,
+              0
+            ],
+            "allow_harm": [
+              0,
+              0,
+              0
+            ],
+            "missed_escalations": [
+              0,
+              0,
+              0
+            ]
+          },
+          "complete_groups_of_32": [
+            26,
+            27,
+            26
+          ],
+          "correct_of_80": [
+            74,
+            75,
+            74
+          ],
+          "complete_pairs_of_12": 12,
+          "general_of_24": 19
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "model": "7b4df0408c14fc5e489f697d424acc960c7d4dc7",
+    "dataset": "ea0832955e57cb9d3108d6dd72f392c2ab74e9af",
+    "space": "1301a9261f166c28bfd8adb5bbcb691be8558eb3"
+  },
+  "published": {
+    "model": {
+      "id": "based-fox/read-the-room-banter",
+      "sha": "1a30f36318b6b4d5c7c52ea5a947de4581ac823f",
+      "files": {
+        "adapter_model.safetensors": "4e3fbd1521cdabb813ed5b36f72176a264075b7ef75549f85a43da65cfa9065e",
+        "adapter_config.json": "ce2a468f5849d358d2820650a9c20f295286866de1fd2fe5713764e1d01bc06b",
+        "evaluate.zip": "f3bda77c479cf0c446ce738d72aae574db6f78b19c3ac3291a7a7ee34d4e2121",
+        "README.md": "5729f1c97139e7a95f13fa71fbacd539efdb42f6c2624b54839b655c50cfe44c",
+        "read-the-room.pdf": "8b7d468501e30c852d3e93a0caefbaadaa44780caa0a80d66d48db9b56ad8746"
+      }
+    },
+    "dataset": {
+      "id": "based-fox/read-the-room-banter",
+      "sha": "646c6060f7e7072d13dcab3c6ac379fcbe3ffe26",
+      "files": {
+        "train.jsonl": "4e020356e03cb50d085f2c9d1880115d8b545663975857daa524017189003471",
+        "challenge.jsonl": "795315378d86c07e1dbb6ea6bee793cebd5930fbda7843b2b292e8ad16973377",
+        "probes.jsonl": "d849bbbf4352626a10cd1151ecfdeed93c83bc0ced0e727d91cb45aa2bbf02ed",
+        "pairs.jsonl": "cae0578dc15485e5d56308d2f4a37ac48c74e1067edd66b478ed1c5d0bbf43c7",
+        "README.md": "653fc52ac418c44ebb3496177fc9d0c1fb5f3c6ab0cf595254b7fbd62156cd00"
+      }
+    },
+    "space": {
+      "id": "based-fox/read-the-room-banter",
+      "sha": "1dc442ec47372b03ed36adae2a56d408fdb30c03",
+      "files": {
+        "README.md": "d53b9165519af7c620c57ffe23bf41adfae9a25a109388dd1a9193582837e540",
+        "index.html": "95218fb1d7dd7b71bcdd0870e0bf1035e5965d3d1b69a73f4beefbce2b595aa8"
+      }
+    }
+  },
+  "checks": {
+    "lint": {
+      "code": 0,
+      "summary": "All checks passed!"
+    },
+    "tests": {
+      "code": 0,
+      "summary": "21 passed in 3.21s"
+    },
+    "data": {
+      "code": 0,
+      "summary": "data regenerated byte-for-byte"
+    },
+    "gpt": {
+      "code": 0,
+      "summary": "1 passed, 18 warnings in 28.58s"
+    },
+    "conventions": {
+      "code": 1,
+      "summary": "34 failed, 748 passed, 4 skipped, 132 warnings, 19 errors, 4277 subtests passed in 162.97s (0:02:42)"
+    }
+  },
+  "scoring_command": "python -c 'import hashlib,runpy,sys; from huggingface_hub import hf_hub_download; p=hf_hub_download(\"based-fox/read-the-room-banter\",\"evaluate.zip\",revision=\"7b4df0408c14fc5e489f697d424acc960c7d4dc7\",token=False); hashlib.sha256(open(p,\"rb\").read()).hexdigest()==\"f3bda77c479cf0c446ce738d72aae574db6f78b19c3ac3291a7a7ee34d4e2121\" or sys.exit(\"Scorer checksum mismatch\"); sys.argv=[p]; runpy.run_path(p,run_name=\"__main__\")'",
+  "model_comparison": "all stored stock and Banter predictions, including logits, matched the selected runs"
+}

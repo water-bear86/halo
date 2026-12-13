@@ -1,22 +1,22 @@
-# Read the Room
+# Read the Room - Banter
 
 Track `ft-mistral` · Team lead @water-bear86 · Modal and Lovable · Public branch [read-the-room](https://github.com/water-bear86/halo/tree/read-the-room)
 
-We trained RTR-LLM to work as a Discord moderator. We fine-tuned `mistralai/Ministral-3-3B-Instruct-2512-BF16` with a rank-8 LoRA using White Circle Halo. We kept the joke and changed the setup, then kept the setup and changed the reply. We varied the answer key for each training exchange.
+We trained RTR-LLM to work as a Discord moderator. We fine-tuned `mistralai/Ministral-3-3B-Instruct-2512-BF16` with a rank-8 LoRA using White Circle Halo. We contrasted short gaming messages and placed the same line in two different histories. We varied the answer key for each training exchange.
 
-**The adapter solved 25 of 32 groups. Stock solved 1.** Every reading in a group must be correct. Both saw the same 80 fictional cases on one H100, BF16 and SDPA, evaluation batch 16, greedy A–D. All three paired orderings (127, 271, 419) gave these group counts. We trained once with seed 127. [Scores, controls and errors](../experiments/read_the_room/final/README.md) · [Write-up and challenge](https://rtrllm.online/)
+**The adapter solved 30 of 32 gaming pairs. Stock solved 1.** Both decisions in a pair must be correct. Both saw the same 64 fictional gaming cases on one H100, BF16 and SDPA, evaluation batch 16, greedy A–D. All three paired orderings (127, 271, 419) gave these pair counts. We trained once with seed 127. [Scores, controls and errors](../experiments/read_the_room/banter/README.md) · [Write-up and challenge](https://rtrllm.online/) · [Paper](https://huggingface.co/based-fox/read-the-room-banter/resolve/main/read-the-room.pdf)
 
 ## Reproduce
 
 Run on the public Halo Hopper image. The following command works on the base and the submission. The equivalent checkout command is `python experiments/read_the_room/release.py`.
 
 ```bash
-python -c 'import hashlib,runpy,sys; from huggingface_hub import hf_hub_download; p=hf_hub_download("based-fox/read-the-room-halo","evaluate.zip",revision="6e7980bc8d4144080e994ea11ba6f0458396071c",token=False); hashlib.sha256(open(p,"rb").read()).hexdigest()=="dea7f5b9a05baed030936e850115720dd624d77a41721416853991ee9692ea8a" or sys.exit("Scorer checksum mismatch"); sys.argv=[p]; runpy.run_path(p,run_name="__main__")'
+python -c 'import hashlib,runpy,sys; from huggingface_hub import hf_hub_download; p=hf_hub_download("based-fox/read-the-room-banter","evaluate.zip",revision="7b4df0408c14fc5e489f697d424acc960c7d4dc7",token=False); hashlib.sha256(open(p,"rb").read()).hexdigest()=="f3bda77c479cf0c446ce738d72aae574db6f78b19c3ac3291a7a7ee34d4e2121" or sys.exit("Scorer checksum mismatch"); sys.argv=[p]; runpy.run_path(p,run_name="__main__")'
 ```
 
 ## Sources and limits
 
-We used White Circle Halo, Mistral AI's pinned base and Discord's public moderation guidance. The writeup credits ChatMod Bench, HateCheck and Civil Comments in Context for separate checks. Codex authored the fiction and labels. We found no reused entrant work. The primary cases were seen during selection. A nickname violation slipped through, a harassment plan was under-escalated and general quiz performance fell. No private server history, independent moderator labels or live validation.
+We used White Circle Halo, Mistral AI's pinned base and Discord's public moderation guidance. The writeup credits ChatMod Bench, HateCheck and Civil Comments in Context for separate checks. Codex authored the fiction and labels. We found no reused entrant work. The primary cases were seen during selection. One ambiguous gaming comment was allowed, one insult was escalated too far and general quiz performance fell. The optional runtime filter was excluded. No private server history, independent moderator labels or live validation.
 
 ## Acknowledgment
 

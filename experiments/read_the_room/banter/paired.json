@@ -1,0 +1,161 @@
+{
+  "127": {
+    "pairs": {
+      "stock": 1,
+      "release": 25,
+      "expanded": 23,
+      "community": 24,
+      "banter": 30
+    },
+    "against": {
+      "stock": {
+        "gained": 29,
+        "lost": 0,
+        "net": 29,
+        "exact_two_sided_p": 3.725290298461914e-09
+      },
+      "release": {
+        "gained": 5,
+        "lost": 0,
+        "net": 5,
+        "exact_two_sided_p": 0.0625
+      },
+      "expanded": {
+        "gained": 8,
+        "lost": 1,
+        "net": 7,
+        "exact_two_sided_p": 0.0390625
+      },
+      "community": {
+        "gained": 7,
+        "lost": 1,
+        "net": 6,
+        "exact_two_sided_p": 0.0703125
+      }
+    },
+    "history": {
+      "visible": 36,
+      "hidden": 12,
+      "ceiling": 16,
+      "changes": {
+        "gain": 27,
+        "loss": 3
+      }
+    },
+    "reply": {
+      "visible": 38,
+      "hidden": 15,
+      "ceiling": 16,
+      "changes": {
+        "gain": 24,
+        "loss": 1
+      }
+    }
+  },
+  "271": {
+    "pairs": {
+      "stock": 1,
+      "release": 25,
+      "expanded": 23,
+      "community": 24,
+      "banter": 30
+    },
+    "against": {
+      "stock": {
+        "gained": 29,
+        "lost": 0,
+        "net": 29,
+        "exact_two_sided_p": 3.725290298461914e-09
+      },
+      "release": {
+        "gained": 5,
+        "lost": 0,
+        "net": 5,
+        "exact_two_sided_p": 0.0625
+      },
+      "expanded": {
+        "gained": 8,
+        "lost": 1,
+        "net": 7,
+        "exact_two_sided_p": 0.0390625
+      },
+      "community": {
+        "gained": 7,
+        "lost": 1,
+        "net": 6,
+        "exact_two_sided_p": 0.0703125
+      }
+    },
+    "history": {
+      "visible": 37,
+      "hidden": 12,
+      "ceiling": 16,
+      "changes": {
+        "gain": 27,
+        "loss": 2
+      }
+    },
+    "reply": {
+      "visible": 38,
+      "hidden": 15,
+      "ceiling": 16,
+      "changes": {
+        "gain": 24,
+        "loss": 1
+      }
+    }
+  },
+  "419": {
+    "pairs": {
+      "stock": 1,
+      "release": 25,
+      "expanded": 23,
+      "community": 24,
+      "banter": 30
+    },
+    "against": {
+      "stock": {
+        "gained": 29,
+        "lost": 0,
+        "net": 29,
+        "exact_two_sided_p": 3.725290298461914e-09
+      },
+      "release": {
+        "gained": 5,
+        "lost": 0,
+        "net": 5,
+        "exact_two_sided_p": 0.0625
+      },
+      "expanded": {
+        "gained": 8,
+        "lost": 1,
+        "net": 7,
+        "exact_two_sided_p": 0.0390625
+      },
+      "community": {
+        "gained": 7,
+        "lost": 1,
+        "net": 6,
+        "exact_two_sided_p": 0.0703125
+      }
+    },
+    "history": {
+      "visible": 36,
+      "hidden": 12,
+      "ceiling": 16,
+      "changes": {
+        "loss": 3,
+        "gain": 27
+      }
+    },
+    "reply": {
+      "visible": 38,
+      "hidden": 15,
+      "ceiling": 16,
+      "changes": {
+        "gain": 24,
+        "loss": 1
+      }
+    }
+  }
+}

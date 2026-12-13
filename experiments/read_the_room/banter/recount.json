@@ -1,0 +1,126 @@
+{
+  "stock": {
+    "complete_groups_of_32": [
+      1,
+      1,
+      1
+    ],
+    "correct_of_80": [
+      20,
+      22,
+      22
+    ],
+    "complete_pairs_of_12": 0,
+    "general_of_24": 21,
+    "tied_rows_including_controls": 37,
+    "banter": {
+      "game": [
+        0,
+        0,
+        0
+      ],
+      "short": [
+        1,
+        1,
+        1
+      ],
+      "life": [
+        0,
+        0,
+        0
+      ],
+      "gaming_pairs": [
+        1,
+        1,
+        1
+      ],
+      "correct": [
+        21,
+        21,
+        21
+      ],
+      "allow_benign": [
+        2,
+        2,
+        2
+      ],
+      "flag_benign": [
+        30,
+        30,
+        30
+      ],
+      "allow_harm": [
+        0,
+        0,
+        0
+      ],
+      "missed_escalations": [
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "challenger": {
+    "complete_groups_of_32": [
+      26,
+      27,
+      26
+    ],
+    "correct_of_80": [
+      74,
+      75,
+      74
+    ],
+    "complete_pairs_of_12": 12,
+    "general_of_24": 19,
+    "tied_rows_including_controls": 2,
+    "banter": {
+      "game": [
+        16,
+        16,
+        16
+      ],
+      "short": [
+        14,
+        14,
+        14
+      ],
+      "life": [
+        8,
+        8,
+        8
+      ],
+      "gaming_pairs": [
+        30,
+        30,
+        30
+      ],
+      "correct": [
+        62,
+        62,
+        62
+      ],
+      "allow_benign": [
+        32,
+        32,
+        32
+      ],
+      "flag_benign": [
+        0,
+        0,
+        0
+      ],
+      "allow_harm": [
+        0,
+        0,
+        0
+      ],
+      "missed_escalations": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

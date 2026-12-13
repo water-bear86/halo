@@ -1,3 +1,5 @@
+> Historical first release. [Current Banter entry](../banter/README.md). Use [the original commit](https://github.com/water-bear86/halo/tree/40d8987d57ac403e19d9d2ac6dd2ce9d992e11a0) for the commands and results below.
+
 # Read the Room · verified moderation adapter
 
 [Write-up and challenge](https://feel-the-room-halo.lovable.app/) · [Interactive replay](https://huggingface.co/spaces/based-fox/read-the-room-halo) · [Adapter](https://huggingface.co/based-fox/read-the-room-halo) · [Full training and evaluation data](https://huggingface.co/datasets/based-fox/read-the-room-halo)
