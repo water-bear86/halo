@@ -1,0 +1,23 @@
+13 December 2026 | Read the Room | gaming and humour
+
+Freeze the following synthetic comparisons before adding fictional SFT rows.
+The primary test counts complete pairs on 16 short chat pairs without history
+and 16 identical last lines across two gaming histories. Eight extra pairs
+outside games check humour transfer and are reported separately. One benign
+example and one negative or ambiguous example per pair. No scene IDs, groups,
+reference actions or game metadata in the prompt. Keep the original policy.
+
+Fresh rank-8 fit from the same pinned Ministral base, batch eight, two epochs,
+training seed and data seed 127. Retain the community data in full. New data
+and extra steps change together. Score stock, the public release, expanded,
+community and this candidate in one H100 process with independent adapter
+loads, greedy ABCD, BF16 SDPA, batch 16, paired orders 127, 271, 419. Each
+order repeats the same cases. The test is English and same-author.
+
+Require strictly more complete gaming pairs than community and no increase
+in flags on A, outright allows on C/D, or missed D escalations on these
+pairs for each order. Report ambiguity and private checks separately.
+Also rerun the locked original, language, community, control, transfer,
+and external diagnostics. No tuning or checkpoint selection on earlier
+test cases, including the small public banter subset. No promotion,
+deployment or learning from Discord messages in this experiment.
