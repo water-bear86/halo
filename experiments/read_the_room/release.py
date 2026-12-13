@@ -10,18 +10,21 @@ from tempfile import mkstemp
 
 import torch
 from action_key import STANDARD
+from banter_eval import pairs
+from blind_score import evaluate
 from challenge import BATCH, encode_inputs, run
 from challenge_protocol import CONDITIONS, SEEDS
 from huggingface_hub import snapshot_download
 from peft import PeftModel
+from recount_banter import summary
 from score import MODEL, REVISION
 from transfer import probes
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
-ADAPTER = "based-fox/read-the-room-halo"
+ADAPTER = "based-fox/read-the-room-banter"
 FILES = {
     "adapter_config.json": "ce2a468f5849d358d2820650a9c20f295286866de1fd2fe5713764e1d01bc06b",
-    "adapter_model.safetensors": "a948cb889b4691ff052a8d2348c7af6c738631c391efec5e5a3b112eba1986ce",
+    "adapter_model.safetensors": "4e3fbd1521cdabb813ed5b36f72176a264075b7ef75549f85a43da65cfa9065e",
 }
 
 
@@ -66,6 +69,7 @@ def headline(data):
         for r in data[key]["transfer"]:
             groups[(r["task"], r["scene"])].append(r["gold"] == r["prediction"])
         report[key] = {
+            "banter": summary(data[key]["banter"]),
             "complete_groups_of_32": [x["metrics"]["all"]["groups_correct"] for x in data[key][STANDARD]],
             "correct_of_80": [x["metrics"]["all"]["correct"] for x in data[key][STANDARD]],
             "complete_pairs_of_12": sum(all(v) for (task, _), v in groups.items() if task == "boundary"),
@@ -94,6 +98,14 @@ def main():
         raise ValueError("Changed action tokens")
     symbols = [x[0] for x in letters]
     inputs = {cond: encode_inputs(tok, cond) for cond in CONDITIONS}
+    humour = []
+    for area, scene, index, _, messages in pairs():
+        ids = list(tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=False))
+        if ids[-1] != 4 or ids.count(4) != 1 or len(ids) >= 768:
+            raise ValueError("Unexpected paired prompt")
+        humour.append((f"{area}-{scene}", index, ids))
+    if len(humour) != 80 or len({tuple(e[2]) for e in humour}) != 80:
+        raise ValueError("Unexpected paired inventory")
     model = AutoModelForImageTextToText.from_pretrained(
         args.base, revision=REVISION, token=False, dtype=torch.bfloat16, attn_implementation="sdpa"
     ).to("cuda").eval()
@@ -107,6 +119,7 @@ def main():
             name: [run(model, tok, symbols, name, items, seed) for seed in seeds] for name, items in inputs.items()
         }
         results[arm]["transfer"] = transfer(model, tok, symbols)
+        results[arm]["banter"] = [evaluate(model, tok, symbols, humour, seed) for seed in seeds]
     results["headline"] = headline(results)
     if args.output is None:
         descriptor, name = mkstemp(prefix="room-", suffix=".json")

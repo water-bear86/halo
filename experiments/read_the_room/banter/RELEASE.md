@@ -1,0 +1,3 @@
+# Banter release verification
+
+On 13 December 2026 the entrant selected the frozen ninth fit after the development results were known. This is a separate publication decision following the offline experiment. The comparison uses the unchanged predeclared gaming measure in banter-plan.txt. Every decision on both sides of a gaming pair must match the authored reference. The sixteen non-gaming decisions, the older 80-decision benchmark, rotated action keys, hidden fields and transfer measures remain separate. Run the same one-command scorer from both clean snapshots and compare every logit against the previously recorded stock and Banter arms. Keep the leetspeak rules, subsequent training supplement and trivia experiment out of all competition scores.
