@@ -22,15 +22,15 @@ from halo.models.head_transform import resolve_head_transform
 logger = logging.getLogger(__name__)
 
 
-def acquire(folder):
+def acquire(folder, month="12", prefix=""):
     for market in MARKETS:
         sym = market + "USDT"
         url = (
             f"https://media.githubusercontent.com/media/Speirsy11/crypto-dataset/{SOURCE}/data/"
-            f"interval_id=15m/symbol_id={sym}/year=2026/month=12/{sym}-15m-2026-12.parquet"
+            f"interval_id=15m/symbol_id={sym}/year=2026/month={month}/{sym}-15m-2026-{month}.parquet"
         )
         with urllib.request.urlopen(url, timeout=60) as f:
-            (folder / f"{market}.parquet").write_bytes(f.read(50000))
+            (folder / f"{prefix}{market}.parquet").write_bytes(f.read(500000))
     return folder
 
 

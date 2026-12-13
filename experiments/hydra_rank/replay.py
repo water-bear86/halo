@@ -20,20 +20,20 @@ DIGESTS = (
 )
 
 
-def candles(folder: Path):
+def candles(folder: Path, *, origin=ORIGIN, count=768, digests=DIGESTS, prefix="", mask_partial=False):
     result = {}
-    for market, digest in zip(MARKETS, DIGESTS, strict=True):
-        f = folder / f"{market}.parquet"
+    for market, digest in zip(MARKETS, digests, strict=True):
+        f = folder / f"{prefix}{market}.parquet"
         if hashlib.sha256(f.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Market checksum failed for {market}")
         rows = pq.ParquetFile(f).read().to_pylist()
-        if len(rows) != 768:
+        if len(rows) != count:
             raise ValueError("Incomplete source")
         prices = []
         for i, row in enumerate(rows):
             if (
-                row["timestamp"] != ORIGIN + timedelta(minutes=i * 15)
-                or row["source_rows"] != 15
+                row["timestamp"] != origin + timedelta(minutes=i * 15)
+                or row["source_rows"] not in ((14, 15) if mask_partial else (15,))
                 or row["symbol"] != market + "USDT"
                 or row["interval"] != "15m"
             ):
@@ -41,7 +41,7 @@ def candles(folder: Path):
             o, h, lo, c = (Decimal(str(row[x])) for x in ("open", "high", "low", "close"))
             if not all(x.is_finite() and x > 0 for x in (o, h, lo, c)) or not lo <= min(o, c) <= max(o, c) <= h:
                 raise ValueError("Invalid OHLC")
-            prices.append((o, h, lo, c))
+            prices.append((o, h, lo, c) if row["source_rows"] == 15 else None)
         result[market] = prices
     return result
 
@@ -123,9 +123,16 @@ def account(fills):
     }
 
 
+def usable(bars, clock, *, settlement):
+    stop = clock + 9 if settlement else clock
+    return all(len(rows) >= stop and None not in rows[clock - 4 : stop] for rows in bars.values())
+
+
 def replay(bars, choose):
     fills, decisions = [], []
     for clock in CLOCKS:
+        if not usable(bars, clock, settlement=True):
+            continue
         held = tuple(sorted(x["market"] for x in fills if x["end"] > clock))
         if len(held) > 2 or len(set(held)) != len(held):
             raise ValueError("Capacity violation")

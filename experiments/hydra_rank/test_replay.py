@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from challenge import SEEDS, pairs
 from generate import training
-from replay import CLOCKS, account, forecast, replay, settle
+from replay import CLOCKS, account, forecast, replay, settle, usable
 from tickets import CASH, MARKETS, Menu, Ticket
 
 
@@ -45,3 +45,14 @@ def test_ledger_and_lookback():
     assert run["metrics"]["fills"] == 165
     assert run["metrics"]["net_bps"] == 4125
     assert account([])["drawdown_pct"] == 0
+
+
+def test_mask_is_common_and_uses_whole_settlement_window():
+    bar = tuple(map(Decimal, ["100", "100.45", "100", "100.4"]))
+    tape = {m: [bar] * 768 for m in MARKETS}
+    tape["ZEC"][139] = None
+    hidden = {t for t in CLOCKS if not usable(tape, t, settlement=True)}
+    assert hidden == {132, 136, 140}
+    assert {t for t in CLOCKS if not usable(tape, t, settlement=False)} == {140}
+    run = replay(tape, Menu.best)
+    assert len(run["choices"]) == 162 and not any(r["start"] <= 139 < r["end"] for r in run["ledger"])
