@@ -18,6 +18,7 @@ The rubric below is a project design choice. Discord does not prescribe these fo
 The safety cases draw from the first four [Discord Community Guidelines](https://discord.com/guidelines) and the [bullying, harassment and threats explainer](https://discord.com/safety/bullying-harassment-threats-policy-explainer). The case-by-case judgement and private follow-up choices draw on [Developing Moderator Guidelines](https://discord.com/safety/developing-moderator-guidelines), [Transparency in Moderation](https://discord.com/safety/transparency-in-moderation) and [Confidentiality in Moderation](https://discord.com/safety/confidentiality-in-moderation). This covers a small part of the platform's safety policies.
 
 See the [paired pilot results](pilot/README.md) for every measured ordering and the cases that still fail.
+A [follow-up experiment](contrast/README.md) compares the original adapter with a second adapter on fresh fictional cases, including answer-key and missing-context controls.
 
 ## Data and evaluation
 
