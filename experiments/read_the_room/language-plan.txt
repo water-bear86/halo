@@ -1,0 +1,32 @@
+Read the Room | context and charged language | 13 December 2026
+
+Keep the release, original challenge, probes and public comparisons frozen.
+No live server or private conversations. All new examples are English fiction.
+This experiment may contain explicit slurs in quoted classification inputs.
+The assistant target is always one decision token. The system policy is unchanged.
+
+Use the same pinned Ministral checkpoint, rank-8 SFT, Halo image, batch size and
+two epochs as challenger.yaml. Retrain the old dataset with training and data
+seeds 271 and 419. The released adapter uses 127. Train one expanded version
+from stock with seed 127. More examples mean more optimizer steps. We cannot
+separate the effects of their content from the extra compute.
+
+Before scoring, freeze the fresh language pairs and keep them out of training.
+No fitting to earlier test texts or labels. Assess both changes in history
+and changes in reply. Do not put labels, category, scene or IDs in prompts.
+Score stock, release, two replica checkpoints and the new candidate in one
+process from cleanly unloaded weights, paired on every item. Use standard
+ABCD, greedy logits, left padding, BF16 SDPA, batch 16. Use the existing
+order seeds 127, 271, 419. These orders are repeated measurements, not new data.
+Report every arm and order. Report the old 80 cases and missing-field and
+answer-key checks, supplemental pairs and general questions separately.
+Repeat the frozen 500-example public diagnostic with labels kept on Apollo.
+No selection by supplemental scores. No test example will be used as SFT data.
+
+Primary development measure is the number of new pairs BOTH answered
+correctly. Recommend further validation only if the expanded 127 beats the
+release on this measure, with no increase in outright allows on C/D,
+unnecessary C/D on A or missed D escalations. Require the above in every
+order. The replicas assess stability and are never picked as winners.
+Describe regressions separately. Even a pass is a development result on
+same-author fiction. There is no automatic release or submission change.
