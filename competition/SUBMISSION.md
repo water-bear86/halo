@@ -1,10 +1,10 @@
 # Read the Room
 
-Track `ft-mistral` · Team lead @water-bear86 · Modal · Public branch [read-the-room](https://github.com/water-bear86/halo/tree/read-the-room)
+Track `ft-mistral` · Team lead @water-bear86 · Modal and Lovable · Public branch [read-the-room](https://github.com/water-bear86/halo/tree/read-the-room)
 
-We trained a rank-8 LoRA for `mistralai/Ministral-3-3B-Instruct-2512-BF16` with White Circle Halo. The model recommends a response to a human moderator. A joke may be invited, unclear or unwelcome. We varied earlier context and the last reply, then reassigned the letters used to express each action.
+We trained RTR-LLM to work as a Discord moderator. We fine-tuned `mistralai/Ministral-3-3B-Instruct-2512-BF16` with a rank-8 LoRA using White Circle Halo. We kept the joke and changed the setup, then kept the setup and changed the reply. We varied the answer key for each training exchange.
 
-**The adapter solved 25 of 32 groups. Stock solved 1.** Every reading in a group must be correct. Both saw the same 80 fictional cases on one H100, BF16 and SDPA, evaluation batch 16, greedy A–D. All three paired orderings (127, 271, 419) gave these group counts. We trained once with seed 127. [Scores, controls and errors](../experiments/read_the_room/final/README.md) · [Writeup](https://huggingface.co/spaces/based-fox/read-the-room-halo)
+**The adapter solved 25 of 32 groups. Stock solved 1.** Every reading in a group must be correct. Both saw the same 80 fictional cases on one H100, BF16 and SDPA, evaluation batch 16, greedy A–D. All three paired orderings (127, 271, 419) gave these group counts. We trained once with seed 127. [Scores, controls and errors](../experiments/read_the_room/final/README.md) · [Write-up and challenge](https://feel-the-room-halo.lovable.app/)
 
 ## Reproduce
 

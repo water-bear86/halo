@@ -1,6 +1,6 @@
 # Read the Room · verified moderation adapter
 
-[Interactive writeup](https://huggingface.co/spaces/based-fox/read-the-room-halo) · [Adapter](https://huggingface.co/based-fox/read-the-room-halo) · [Full training and evaluation data](https://huggingface.co/datasets/based-fox/read-the-room-halo)
+[Write-up and challenge](https://feel-the-room-halo.lovable.app/) · [Interactive replay](https://huggingface.co/spaces/based-fox/read-the-room-halo) · [Adapter](https://huggingface.co/based-fox/read-the-room-halo) · [Full training and evaluation data](https://huggingface.co/datasets/based-fox/read-the-room-halo)
 
 The adapter got every decision right in **25 of 32 groups**. Stock got **1**. In a group, two or three exchanges share the same last line or the same history. An error on any reading loses the point. The [original study](../contrast/README.md) lists all seven errors, including an unwanted nickname waved through and a coordinated harassment plan treated as routine. We selected this adapter after seeing those results. The [verification plan](PLAN.md) changes no model, key or criterion.
 
