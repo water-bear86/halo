@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+  "inputs": {
+    "weights.json": "bb2d4dec895f1f857b9115e7783cdda72eab3bfd5865f1e479f2577d25d8de57",
+    "train.jsonl": "04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d",
+    "prices/sha256.json": "6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507",
+    "change.tar.gz": "38c706101535063f5a51b2c2f178c6d4ca1447e18c3d0200d4a692ffa6713f6f",
+    "prices/08-BTC.parquet": "b1d6979196863dd049221fb230d8cfd41c2604ca6b433212511be8135fc76b91",
+    "prices/08-ETH.parquet": "47b1f8f6ea8a2360a252cd8281b9bd4594b655fa604466667382d72eeb9e655a",
+    "prices/08-ZEC.parquet": "481e0c5226af95373b3ae62ef4f6748c6b5165af536e7a34dd6afdb2d65af78d",
+    "prices/09-BTC.parquet": "f7bfe96796a81ff506478ca48a6bc0de9f65035a8a8c3adb78d5582920328cfb",
+    "prices/09-ETH.parquet": "85fc064485d3d418d719da17ad549e2ac51c88f9d21e4eb92898ae5cd7c2cd89",
+    "prices/09-ZEC.parquet": "f3321caccf90dbda1e7f039608d15106050cfb3519484e7b34b10087ef283a8c",
+    "prices/11-BTC.parquet": "0db97634693b95979178fae3f51f1ce3c1eeb4674dc2eb1a0fc4fab47e5e7694",
+    "prices/11-ETH.parquet": "3dfae808fb40485fe4822c1c7194e9621e40e0221736dc18c85371c289bbb046",
+    "prices/11-ZEC.parquet": "7cf576365f23b14921ae78bdc14d4518c5d3ddfe83c75a32f9bee55f0caf6b4e",
+    "adapter/adapter_config.json": "84d5c27fdd235f83fcadf5a65ae8763c56b5005d11d9b043170fb3a95389cfb5",
+    "adapter/adapter_model.safetensors": "2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74",
+    "direction.zip": "fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883"
+  },
+  "sample": "retro",
+  "change": {
+    "seconds": 42.963,
+    "exit": 0,
+    "sha256": "812e98d18337be8e3ad022facda7ba52cf1ab8a377d4d7d7dec8023e5af133e9",
+    "panel": "c41cdd89a691ffc2204a16eca71c527f9868d714a0b0dd4c06066bb6bd9aa56c"
+  }
+}

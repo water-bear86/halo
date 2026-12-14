@@ -1,0 +1,29 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+  "inputs": {
+    "weights.json": "bb2d4dec895f1f857b9115e7783cdda72eab3bfd5865f1e479f2577d25d8de57",
+    "train.jsonl": "04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d",
+    "prices/sha256.json": "6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507",
+    "change.tar.gz": "38c706101535063f5a51b2c2f178c6d4ca1447e18c3d0200d4a692ffa6713f6f",
+    "base.tar.gz": "643a282d7d2bffe2c798998908803e19d3acf8e59ee345d989b9eca698ea8845",
+    "prices/07-BTC.parquet": "7994dd1692e693181486a6035ec2841556ea3c23ac1ecc896f70effac130ba56",
+    "prices/07-ETH.parquet": "0b513b5ce456d9f9c9db8d343db9aa1586e52ded5e56da0481af92289077dd21",
+    "prices/07-ZEC.parquet": "fd72990ceec6edd15fe47f341af47c61cdd9466575a3d985ee88ea97239111c5",
+    "adapter/adapter_config.json": "84d5c27fdd235f83fcadf5a65ae8763c56b5005d11d9b043170fb3a95389cfb5",
+    "adapter/adapter_model.safetensors": "2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74",
+    "direction.zip": "fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883"
+  },
+  "sample": "test",
+  "base": {
+    "seconds": 53.074,
+    "exit": 0,
+    "sha256": "14d8edf60711ad899042e3ba09f2cec98c8cce1fb198e5e144c0ac07dfa0a662",
+    "panel": "ccd9e9b4745715c83ff74b6cd4219c10c8471e4a8f98f1f5bcf272f7dff29e9c"
+  },
+  "change": {
+    "seconds": 45.865,
+    "exit": 0,
+    "sha256": "14d8edf60711ad899042e3ba09f2cec98c8cce1fb198e5e144c0ac07dfa0a662",
+    "panel": "ccd9e9b4745715c83ff74b6cd4219c10c8471e4a8f98f1f5bcf272f7dff29e9c"
+  }
+}

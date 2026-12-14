@@ -1,0 +1,259 @@
+{
+  "stage": "retro",
+  "opportunities": 1296,
+  "clocks": 432,
+  "eligible": 826,
+  "truth": {
+    "short": 262,
+    "skip": 295,
+    "long": 269
+  },
+  "arms": {
+    "stock": {
+      "fills": 313,
+      "winners": 111,
+      "winning_bps": 4497.8664247744,
+      "losing_bps": 8212.065980499749,
+      "net_bps": -3714.199555725349,
+      "usd": -371.4199555725349,
+      "gross_usd": 98.08004442746511,
+      "cost_usd": 469.5,
+      "drawdown_pct": 4.007340872547315,
+      "long": 288,
+      "prior_opposite": 137,
+      "reasons": {
+        "filled": 313,
+        "priority": 110,
+        "risk": 470,
+        "held": 403
+      },
+      "markets": {
+        "BTC": {
+          "n": 143,
+          "net_bps": -1941.7366228690796
+        },
+        "ETH": {
+          "n": 134,
+          "net_bps": -1534.9344634285508
+        },
+        "ZEC": {
+          "n": 36,
+          "net_bps": -237.5284694277183
+        }
+      },
+      "rotations": [
+        32.50896260771683,
+        33.26238920892572,
+        31.876141018000887
+      ],
+      "mean_macro_recall_pct": 32.54916427821448,
+      "unanimous": 727,
+      "majority": {
+        "count": 826,
+        "confusion": {
+          "long": {
+            "long": 247,
+            "short": 22,
+            "skip": 0
+          },
+          "short": {
+            "long": 247,
+            "short": 15,
+            "skip": 0
+          },
+          "skip": {
+            "long": 275,
+            "short": 20,
+            "skip": 0
+          }
+        },
+        "macro_recall_pct": 32.515584059328205,
+        "accuracy_pct": 31.71912832929782,
+        "predictions": {
+          "short": 57,
+          "long": 769
+        }
+      },
+      "position_counts": {
+        "3": 925,
+        "1": 770,
+        "2": 783
+      },
+      "general": 11,
+      "gate": false
+    },
+    "tuned": {
+      "fills": 202,
+      "winners": 74,
+      "winning_bps": 2788.442671253507,
+      "losing_bps": 6105.7326066405385,
+      "net_bps": -3317.2899353870316,
+      "usd": -331.72899353870315,
+      "gross_usd": -28.72899353870315,
+      "cost_usd": 303.0,
+      "drawdown_pct": 3.3480425387459545,
+      "long": 48,
+      "prior_opposite": 108,
+      "reasons": {
+        "skip": 468,
+        "filled": 202,
+        "priority": 52,
+        "risk": 470,
+        "held": 104
+      },
+      "markets": {
+        "BTC": {
+          "n": 78,
+          "net_bps": -1327.597454083018
+        },
+        "ETH": {
+          "n": 79,
+          "net_bps": -1274.3982920407177
+        },
+        "ZEC": {
+          "n": 45,
+          "net_bps": -715.2941892632957
+        }
+      },
+      "rotations": [
+        37.415333197697784,
+        36.006379680448426,
+        33.63495728843059
+      ],
+      "mean_macro_recall_pct": 35.68555672219227,
+      "unanimous": 240,
+      "majority": {
+        "count": 826,
+        "confusion": {
+          "long": {
+            "long": 31,
+            "short": 98,
+            "skip": 140
+          },
+          "short": {
+            "long": 28,
+            "short": 94,
+            "skip": 140
+          },
+          "skip": {
+            "long": 26,
+            "short": 81,
+            "skip": 188
+          }
+        },
+        "macro_recall_pct": 37.043613241171705,
+        "accuracy_pct": 37.893462469733656,
+        "predictions": {
+          "long": 85,
+          "skip": 468,
+          "short": 273
+        }
+      },
+      "position_counts": {
+        "3": 809,
+        "2": 709,
+        "1": 960
+      },
+      "general": 11,
+      "gate": false
+    },
+    "follow": {
+      "fills": 213,
+      "winners": 67,
+      "winning_bps": 2965.803746427062,
+      "losing_bps": 6351.310774829708,
+      "net_bps": -3385.507028402646,
+      "usd": -338.5507028402646,
+      "gross_usd": -19.05070284026459,
+      "cost_usd": 319.5,
+      "drawdown_pct": 3.5118542836092614,
+      "long": 108,
+      "prior_opposite": 0,
+      "reasons": {
+        "filled": 213,
+        "skip": 399,
+        "priority": 75,
+        "risk": 470,
+        "held": 139
+      },
+      "markets": {
+        "BTC": {
+          "n": 88,
+          "net_bps": -1280.583474266738
+        },
+        "ETH": {
+          "n": 94,
+          "net_bps": -2645.0856686849916
+        },
+        "ZEC": {
+          "n": 31,
+          "net_bps": 540.1621145490832
+        }
+      }
+    },
+    "confirmed": {
+      "fills": 11,
+      "winners": 3,
+      "winning_bps": 67.90810154755468,
+      "losing_bps": 339.78085768854106,
+      "net_bps": -271.8727561409864,
+      "usd": -27.18727561409864,
+      "gross_usd": -10.687275614098638,
+      "cost_usd": 16.5,
+      "drawdown_pct": 0.2805856787129968,
+      "long": 4,
+      "prior_opposite": 0,
+      "reasons": {
+        "skip": 811,
+        "risk": 470,
+        "filled": 11,
+        "priority": 4
+      },
+      "markets": {
+        "BTC": {
+          "n": 5,
+          "net_bps": -48.051118733883484
+        },
+        "ETH": {
+          "n": 5,
+          "net_bps": -203.00239456436177
+        },
+        "ZEC": {
+          "n": 1,
+          "net_bps": -20.819242842741108
+        }
+      }
+    },
+    "cash": {
+      "fills": 0,
+      "winners": 0,
+      "winning_bps": 0,
+      "losing_bps": 0,
+      "net_bps": 0.0,
+      "usd": 0.0,
+      "gross_usd": 0.0,
+      "cost_usd": 0.0,
+      "drawdown_pct": 0,
+      "long": 0,
+      "prior_opposite": 0,
+      "reasons": {
+        "skip": 826,
+        "risk": 470
+      },
+      "markets": {
+        "BTC": {
+          "n": 0,
+          "net_bps": 0
+        },
+        "ETH": {
+          "n": 0,
+          "net_bps": 0
+        },
+        "ZEC": {
+          "n": 0,
+          "net_bps": 0
+        }
+      }
+    }
+  }
+}

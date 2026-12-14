@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+  "inputs": {
+    "weights.json": "bb2d4dec895f1f857b9115e7783cdda72eab3bfd5865f1e479f2577d25d8de57",
+    "train.jsonl": "04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d",
+    "prices/sha256.json": "6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507",
+    "change.tar.gz": "38c706101535063f5a51b2c2f178c6d4ca1447e18c3d0200d4a692ffa6713f6f",
+    "prices/06-BTC.parquet": "85f4e5720343499737a30d00b4c87722aab8cd917070c8f1f30d731b06290e66",
+    "prices/06-ETH.parquet": "d7d06fc69626101df645d849ed752ab0be8a081823ff7a9f71dec83f4dbc1d1e",
+    "prices/06-ZEC.parquet": "ded9c57e1d9d8fecb7f853e45ea48183fc1c7a7b89a5f8bffcbec01af94f187b",
+    "adapter/adapter_config.json": "84d5c27fdd235f83fcadf5a65ae8763c56b5005d11d9b043170fb3a95389cfb5",
+    "adapter/adapter_model.safetensors": "2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74",
+    "direction.zip": "fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883"
+  },
+  "sample": "dev",
+  "change": {
+    "seconds": 39.556,
+    "exit": 0,
+    "sha256": "3fc9843e134b63a8c252ab8dd91ea26d31d6719fa9e6069c33ff426ce5c4619d",
+    "panel": "587dfca25745d3a091cd844c85e308e1b359e74cff2cafddd945f278ff9f93ad"
+  }
+}

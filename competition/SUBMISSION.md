@@ -1,20 +1,18 @@
 # HYDRA-G4
 
-Track `ft-gemma` · Team lead @water-bear86 · Modal · Intended public branch `hydra-rank`
+Track `ft-gemma` · Team lead @water-bear86 · Modal · Intended public fork branch `hydra-direction`
 
-Can Gemma change its choice when a portfolio constraint changes? We trained `google/gemma-4-E2B-it` with Halo on synthetic trades and compared the adapters on market-derived tickets. The model receives forecasts, stop distances, a loss cap and current positions. It chooses a market or cash.
+We fitted a new LoRA on `google/gemma-4-E2B-it` to choose long, short or skip from signed indicators. The model controls direction. The simulator enforces risk and settlement. The first attempt collapsed to letter C. We retrained with direct action words and a smaller learning rate.
 
-**The selected adapter solved 985 of 1,080 pairs. Stock solved 122.** Both decisions in a scenario have to be correct. We ran the same 360 scenarios on one H100 with three order draws, with seeds 127, 271 and 419, BF16, FP32 action projection, batch 16. Each adapter fit once with seed 127. [Protocol](../human-docs/hydra-transfer.md) · [Full results and controls](../experiments/hydra_rank/evidence/transfer.json)
+On 1292 July market-hours, mean three-class recall was 33.06861348528015% for stock and 36.643960518073996% for tuned, with the same three option orders on each side. The tuned portfolio failed the separate requirement to trade more without increasing cumulative losing bps. These hypothetical spot replays omit borrowing, order books and funding. See [the protocol](../human-docs/hydra-direction.md) for the split and definitions.
 
 ## Private rehearsal
 
-Clean Halo archives produced identical scores with the same locally staged model and prices. Public links and final review remain pending.
-
 ```bash
-python /tmp/input/transfer.zip --source /tmp/input/prices --first /tmp/input/first --second /tmp/input/second --folder /tmp/report
+python /tmp/input/direction.zip --source /tmp/input/prices --train /tmp/input/train.jsonl --adapter /tmp/input/adapter --sample test
 ```
 
-White Circle Halo supplied training, Google supplied Gemma, and Speirsy11 supplied CC0 Binance spot candles. The exact rule solves this task. Stock always chose the first ticket. The panel informed model selection. The selected adapter also passed a separate [ordering test](../experiments/hydra_rank/evidence/six-orders.json) more often than stock. Both models and the rule lost money every week in the paper replay. Neither this score nor simulated trades establish profitability. The wider Halo convention suite has unresolved failures. Historical and simulated results are retained in the evidence folder.
+The verified local paths depend on staged public-source inputs. Public links and final approval are pending. White Circle supplied Halo, Google supplied Gemma and Speirsy11 supplied CC0 Binance USDT candle summaries. OpenAI Codex assisted implementation and analysis. Modal ran SFT and evaluation.
 
 ## Acknowledgment
 

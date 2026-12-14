@@ -31,10 +31,10 @@ track: "ft-gemma"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "HYDRA-G4 | Ranking paper trades under changing risk limits"
+title: "HYDRA-G4 | Can Gemma choose a side?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "We trained Gemma to choose BTC, ETH, ZEC or cash under changing risk limits. Adding examples where one constraint changes helped Gemma revise its choice. All three historical replay weeks lost money."
+description: "We trained Gemma to choose long, short or skip from signed market indicators. We measured hindsight outcome recall on July 2026 data and charged all paper fills 15 bps. The earlier ranking study assigned the direction in code."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python /tmp/input/transfer.zip --source /tmp/input/prices --first /tmp/input/first --second /tmp/input/second --folder /tmp/report"
-  config: "experiments/hydra_rank/transfer.yaml"
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
+  command: "python /tmp/input/direction.zip --source /tmp/input/prices --train /tmp/input/train.jsonl --adapter /tmp/input/adapter --sample test"
+  config: "experiments/hydra_rank/direction-words.yaml"
+  gpus: 1
   hardware: "H100"
-  minutes: 2
+  minutes: 1
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "Both decisions correct after one portfolio constraint changes"
+  metric: "Mean per-class recall for long, short and skip against both settled sides"
   unit: "percent"
-  baseline: 11.296296296296296
-  value: 91.2037037037037
+  baseline: 33.06861348528015
+  value: 36.643960518073996
   repeats: 3
   seed: 127
-  conditions: "360 paired scenarios from three months of Binance 15m summaries. Orderings 127, 271, 419. Both decisions must be correct. Of 1080 presentations stock solved 122 and tuned solved 985. Greedy A-D with FP32 output projection, BF16 Gemma, batch 16. Each adapter trained once with seed 127. Stock picked A on every panel input. Orders sampled with replacement across seeds."
+  conditions: "1292 eligible BTC, ETH and ZEC market-hours. One SFT fit, seed 127. Same cases presented three times with order seeds 127, 271, 419. BF16, constrained single-token choice using FP32 head rows, batch 16. Macro recall averaged across orders. Portfolios use a majority vote and skip on ties. July evaluated after June development."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{"label": "Market panel percent, order 127", "baseline": 9.722222222222221, "value": 91.94444444444444}, {"label": "Market panel percent, order 271", "baseline": 10.277777777777779, "value": 91.38888888888889}, {"label": "Market panel percent, order 419", "baseline": 13.88888888888889, "value": 90.27777777777777}]
+  points: [{"label": "July macro recall, order 127", "baseline": 33.08879392212726, "value": 37.82551372976905}, {"label": "July macro recall, order 271", "baseline": 33.67046533713201, "value": 36.50365723060759}, {"label": "July macro recall, order 419", "baseline": 32.4465811965812, "value": 35.602710593845345}, {"label": "June direct words, order 127", "baseline": 34.32886236646915, "value": 35.98401773999584}, {"label": "June direct words, order 271", "baseline": 34.54185491173007, "value": 34.98975227496994}, {"label": "June direct words, order 419", "baseline": 33.715687792336965, "value": 33.626556198286366}, {"label": "June letter pilot, order 127", "baseline": 33.54632587859425, "value": 31.96053747516781}, {"label": "June letter pilot, order 271", "baseline": 33.33333333333333, "value": 35.35943977643602}, {"label": "June letter pilot, order 419", "baseline": 33.43982960596379, "value": 32.68002274839617}, {"label": "Retrospective weeks, order 127", "baseline": 32.50896260771683, "value": 37.415333197697784}, {"label": "Retrospective weeks, order 271", "baseline": 33.26238920892572, "value": 36.006379680448426}, {"label": "Retrospective weeks, order 419", "baseline": 31.876141018000887, "value": 33.63495728843059}, {"label": "July fills", "baseline": 492, "value": 334}, {"label": "July post-cost losing bps, magnitude", "baseline": 13680.996673557294, "value": 9866.374693372234}, {"label": "July net USD", "baseline": -635.1871207639412, "value": -380.8531897233063}, {"label": "July general check correct of 16", "baseline": 11, "value": 11}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +103,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: ""
                         # make it public for your final submission.
-  recipe: "experiments/hydra_rank/transfer.yaml"
-  command: "python scripts/training/sft.py experiments/hydra_rank/transfer.yaml"
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "experiments/hydra_rank/curriculum.py"
-  generated_with: ["OpenAI: GPT-6 (Codex, generator and probe authoring)"]
-  eval_command: "python /tmp/input/transfer.zip --source /tmp/input/prices --first /tmp/input/first --second /tmp/input/second --folder /tmp/report"
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "experiments/hydra_rank/direction-words.yaml"
+  command: "python scripts/training/sft.py experiments/hydra_rank/direction-words.yaml"
+  dataset: ""
+  dataset_code: "experiments/hydra_rank/direction.py"
+  generated_with: ["OpenAI Codex GPT-6 assisted code and prompt authoring. Historical paths generated labels."]
+  eval_command: "python /tmp/input/direction.zip --source /tmp/input/prices --train /tmp/input/train.jsonl --adapter /tmp/input/adapter --sample test"
+  eval_data: ""
+  post: ""
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -121,8 +121,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal Hopper training and paired evaluation on one H100 at a time. CPU validation ran on Modal."
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal ran the Halo Hopper 1.3.1 preflight, H100 training and stock versus adapted comparisons on clean Halo archives."
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -151,17 +151,17 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["whitecircle/halo 1.3.1 at f46dfdbb", "google/gemma-4-E2B-it at 3e22461f65e89153144f8adb70e3b8c2cc9845a7", "Speirsy11/crypto-dataset at 841a927536188d93d0e7d982654d7672d6c850a1 (CC0, Binance USDT candles)"]
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: ""
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["experiments/hydra_rank/evidence"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private staging only. Both clean archives used the same locally staged artifacts. The second adapter was selected on this panel. The evidence includes the first study and subsequent checks of generation and all six orderings on separate dates. The release links and post are pending."
-limitations: "Stock chose A throughout the main panel. The task measures policy adherence to supplied forecasts. An exact rule solves it perfectly. Model selection used the panel. The Binance spot proxy omits borrow, depth and funding. The wider Halo CPU suite has unresolved failures."
+notes: "Private staging. Generate training JSONL from the dataset source with direction.py and --words. Evaluation paths are local until public repositories and revisions exist. Both archives received identical inputs. The earlier ranking protocol remains in its own record."
+limitations: "Earlier letter outputs collapsed. One fit per method. Dependent observations and presentation orders. Spot price proxy without direct book, open interest, borrow or funding. No claim of live profitability. Existing broader CPU suite has unresolved failures."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "google/gemma-4-E2B-it"           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+  model: "google/gemma-4-E2B-it"
