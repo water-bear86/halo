@@ -1,0 +1,10 @@
+{
+  "candidate": "e662b2cbe6050471fd32f511ffe670cc2f7e039d",
+  "sample": "June development only before evaluation",
+  "train": "04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d",
+  "adapter": "2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74",
+  "command_zip": "fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883",
+  "files": "6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507",
+  "dev": "3fc9843e134b63a8c252ab8dd91ea26d31d6719fa9e6069c33ff426ce5c4619d",
+  "dev_summary": "5fe962dc12916b9778e70ff66db3c20029caefa9abb55cbd90e4e835f2987164"
+}
