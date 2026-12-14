@@ -2,7 +2,7 @@
 
 Track `ft-gemma` · Team lead @water-bear86 · Modal · Intended public fork branch `hydra-direction`
 
-Public write-up: https://hydra-g4.lovable.app
+Public write-up: https://hydrallm.xyz
 X post: https://x.com/AngusDurrie/status/2132311785231581215
 
 We fitted a new LoRA on `google/gemma-4-E2B-it` to choose long, short or skip from signed indicators. The model controls direction. The simulator enforces risk and settlement. The first attempt collapsed to letter C. We retrained with direct action words and a smaller learning rate.
