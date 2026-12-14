@@ -90,7 +90,7 @@ class Gemma:
         return self.processor.tokenizer(texts, add_special_tokens=False, padding=True, return_tensors="pt").to("cuda")
 
     @torch.inference_mode()
-    def predict(self, items):
+    def predict(self, items, *, three_way=False):
         result = []
 
         # Reproject just the four action rows in FP32 to avoid BF16 output ties.
@@ -109,7 +109,7 @@ class Gemma:
         logits = torch.cat(result)
         if logits.shape != (len(items), 4) or not torch.isfinite(logits).all():
             raise ValueError("Invalid logits")
-        return logits.argmax(-1).tolist()
+        return (logits[:, :3] if three_way else logits).argmax(-1).tolist()
 
 
 def evaluate(folder, adapter, tape):
