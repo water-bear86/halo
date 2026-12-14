@@ -34,7 +34,7 @@ partner_tracks: ["modal"]
 title: "HYDRA-G4 | Can Gemma choose a side?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "We trained Gemma to choose long, short or skip from signed market indicators. We measured hindsight outcome recall on July 2026 data and charged all paper fills 15 bps. The earlier ranking study assigned the direction in code."
+description: "We trained Gemma to choose long, short or skip from signed indicators. The word adapter improved three-way recall on July data over stock. It lost less on paper but made fewer trades and missed the original trading goal."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,7 +55,7 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python /tmp/input/direction.zip --source /tmp/input/prices --train /tmp/input/train.jsonl --adapter /tmp/input/adapter --sample test"
+  command: "python -c 'url={'\"'\"'model'\"'\"': '\"'\"'https://huggingface.co/based-fox/hydra-g4/resolve/3fe782a8035138f13b7b7b14b170776501eac6bf/'\"'\"', '\"'\"'dataset'\"'\"': '\"'\"'https://huggingface.co/datasets/based-fox/hydra-g4/resolve/06351c688fe81cc7929a18b668b648b31158261e/'\"'\"'}\nsha={'\"'\"'model'\"'\"': {'\"'\"'adapter_config.json'\"'\"': '\"'\"'84d5c27fdd235f83fcadf5a65ae8763c56b5005d11d9b043170fb3a95389cfb5'\"'\"', '\"'\"'adapter_model.safetensors'\"'\"': '\"'\"'2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74'\"'\"', '\"'\"'direction.zip'\"'\"': '\"'\"'fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883'\"'\"'}, '\"'\"'dataset'\"'\"': {'\"'\"'train.jsonl'\"'\"': '\"'\"'04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d'\"'\"', '\"'\"'source/sha256.json'\"'\"': '\"'\"'6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507'\"'\"', '\"'\"'source/07-BTC.parquet'\"'\"': '\"'\"'7994dd1692e693181486a6035ec2841556ea3c23ac1ecc896f70effac130ba56'\"'\"', '\"'\"'source/07-ETH.parquet'\"'\"': '\"'\"'0b513b5ce456d9f9c9db8d343db9aa1586e52ded5e56da0481af92289077dd21'\"'\"', '\"'\"'source/07-ZEC.parquet'\"'\"': '\"'\"'fd72990ceec6edd15fe47f341af47c61cdd9466575a3d985ee88ea97239111c5'\"'\"'}}\nimport concurrent.futures,hashlib,json,os,pathlib,subprocess,sys,tempfile,urllib.request\nroot=pathlib.Path(tempfile.mkdtemp(prefix=\"hydra-\"))\nprint(root,flush=True)\ndef fetch(item):\n    group,name,digest=item\n    target=root/group/name\n    target.parent.mkdir(parents=True,exist_ok=True)\n    with urllib.request.urlopen(url[group]+name,timeout=90) as r:\n        blob=r.read()\n    if hashlib.sha256(blob).hexdigest()!=digest:\n        raise ValueError(\"Digest mismatch \"+name)\n    target.write_bytes(blob)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:\n    list(pool.map(fetch,[(g,n,d) for g,fs in sha.items() for n,d in fs.items()]))\nmodel=root/\"model\"\ndataset=root/\"dataset\"\nenv=dict(os.environ,HF_HUB_DISABLE_IMPLICIT_TOKEN=\"1\",WANDB_MODE=\"disabled\",PYTHONPATH=os.getcwd(),PYTHONDONTWRITEBYTECODE=\"1\")\nsubprocess.run([sys.executable,model/\"direction.zip\",\"--source\",dataset/\"source\",\"--train\",dataset/\"train.jsonl\",\"--adapter\",model,\"--folder\",root/\"result\"],check=True,env=env)\nr=json.loads((root/\"result/report.json\").read_text())\nprint({k:r[\"scores\"][k][\"mean_macro_recall_pct\"] for k in (\"stock\",\"tuned\")})\n'"
   config: "experiments/hydra_rank/direction-words.yaml"
   gpus: 1
   hardware: "H100"
@@ -103,15 +103,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""
+  checkpoint: "https://huggingface.co/based-fox/hydra-g4"
                         # make it public for your final submission.
   recipe: "experiments/hydra_rank/direction-words.yaml"
   command: "python scripts/training/sft.py experiments/hydra_rank/direction-words.yaml"
-  dataset: ""
+  dataset: "https://huggingface.co/datasets/based-fox/hydra-g4"
   dataset_code: "experiments/hydra_rank/direction.py"
   generated_with: ["OpenAI Codex GPT-6 assisted code and prompt authoring. Historical paths generated labels."]
-  eval_command: "python /tmp/input/direction.zip --source /tmp/input/prices --train /tmp/input/train.jsonl --adapter /tmp/input/adapter --sample test"
-  eval_data: ""
+  eval_command: "python -c 'url={'\"'\"'model'\"'\"': '\"'\"'https://huggingface.co/based-fox/hydra-g4/resolve/3fe782a8035138f13b7b7b14b170776501eac6bf/'\"'\"', '\"'\"'dataset'\"'\"': '\"'\"'https://huggingface.co/datasets/based-fox/hydra-g4/resolve/06351c688fe81cc7929a18b668b648b31158261e/'\"'\"'}\nsha={'\"'\"'model'\"'\"': {'\"'\"'adapter_config.json'\"'\"': '\"'\"'84d5c27fdd235f83fcadf5a65ae8763c56b5005d11d9b043170fb3a95389cfb5'\"'\"', '\"'\"'adapter_model.safetensors'\"'\"': '\"'\"'2f853dced8d2e5910b56c7d7b9db3842c140e76291f92c17593b0c4152a87f74'\"'\"', '\"'\"'direction.zip'\"'\"': '\"'\"'fb1176f3d4ae8c3293e1cac25cee861bb08ed4cdbf6b23df48fa5911c5a68883'\"'\"'}, '\"'\"'dataset'\"'\"': {'\"'\"'train.jsonl'\"'\"': '\"'\"'04248f72d23a975988a982f8bc2a8fadf9e8871c943bf8399734f93d0a6d351d'\"'\"', '\"'\"'source/sha256.json'\"'\"': '\"'\"'6097963241ac6f1620d30a2dbdceda137f24ca186debbec9fe0ab5eac3462507'\"'\"', '\"'\"'source/07-BTC.parquet'\"'\"': '\"'\"'7994dd1692e693181486a6035ec2841556ea3c23ac1ecc896f70effac130ba56'\"'\"', '\"'\"'source/07-ETH.parquet'\"'\"': '\"'\"'0b513b5ce456d9f9c9db8d343db9aa1586e52ded5e56da0481af92289077dd21'\"'\"', '\"'\"'source/07-ZEC.parquet'\"'\"': '\"'\"'fd72990ceec6edd15fe47f341af47c61cdd9466575a3d985ee88ea97239111c5'\"'\"'}}\nimport concurrent.futures,hashlib,json,os,pathlib,subprocess,sys,tempfile,urllib.request\nroot=pathlib.Path(tempfile.mkdtemp(prefix=\"hydra-\"))\nprint(root,flush=True)\ndef fetch(item):\n    group,name,digest=item\n    target=root/group/name\n    target.parent.mkdir(parents=True,exist_ok=True)\n    with urllib.request.urlopen(url[group]+name,timeout=90) as r:\n        blob=r.read()\n    if hashlib.sha256(blob).hexdigest()!=digest:\n        raise ValueError(\"Digest mismatch \"+name)\n    target.write_bytes(blob)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:\n    list(pool.map(fetch,[(g,n,d) for g,fs in sha.items() for n,d in fs.items()]))\nmodel=root/\"model\"\ndataset=root/\"dataset\"\nenv=dict(os.environ,HF_HUB_DISABLE_IMPLICIT_TOKEN=\"1\",WANDB_MODE=\"disabled\",PYTHONPATH=os.getcwd(),PYTHONDONTWRITEBYTECODE=\"1\")\nsubprocess.run([sys.executable,model/\"direction.zip\",\"--source\",dataset/\"source\",\"--train\",dataset/\"train.jsonl\",\"--adapter\",model,\"--folder\",root/\"result\"],check=True,env=env)\nr=json.loads((root/\"result/report.json\").read_text())\nprint({k:r[\"scores\"][k][\"mean_macro_recall_pct\"] for k in (\"stock\",\"tuned\")})\n'"
+  eval_data: "https://huggingface.co/datasets/based-fox/hydra-g4/tree/main/evaluation/test"
   post: ""
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -122,7 +122,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal ran the Halo Hopper 1.3.1 preflight, H100 training and stock versus adapted comparisons on clean Halo archives."
-  url: ""
+  url: "https://huggingface.co/spaces/based-fox/hydra-g4"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -151,14 +151,14 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["whitecircle/halo 1.3.1 at f46dfdbb", "google/gemma-4-E2B-it at 3e22461f65e89153144f8adb70e3b8c2cc9845a7", "Speirsy11/crypto-dataset at 841a927536188d93d0e7d982654d7672d6c850a1 (CC0, Binance USDT candles)"]
-writeup: ""
+writeup: "https://huggingface.co/spaces/based-fox/hydra-g4"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["experiments/hydra_rank/evidence"]
 agents: [{"name": "Codex", "model": "GPT-6"}]
-notes: "Private staging. Generate training JSONL from the dataset source with direction.py and --words. Evaluation paths are local until public repositories and revisions exist. Both archives received identical inputs. The earlier ranking protocol remains in its own record."
+notes: "The anonymous evaluator fetches checksum-pinned public files. On each clean checkout it reproduced the July report byte for byte. To regenerate training data, run python experiments/hydra_rank/direction.py DATASET/source /tmp/hydra-direction/train.jsonl --words inside a clean Halo container after creating /tmp/hydra-direction. One H100 was used at a time. The first letter pilot failed. No agent logs are submitted."
 limitations: "Earlier letter outputs collapsed. One fit per method. Dependent observations and presentation orders. Spot price proxy without direct book, open interest, borrow or funding. No claim of live profitability. Existing broader CPU suite has unresolved failures."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

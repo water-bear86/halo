@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "base.tar.gz": "643a282d7d2bffe2c798998908803e19d3acf8e59ee345d989b9eca698ea8845",
+    "change.tar.gz": "fee66062eb6a6d977ceeb3ccbbc6e92b551b16ecc4ec0b203517f92b856c6ed8",
+    "command.txt": "e3b8985d3f04638173f12524520171694bf082b0f974c2f78962e2250d99be85",
+    "weights.json": "bb2d4dec895f1f857b9115e7783cdda72eab3bfd5865f1e479f2577d25d8de57"
+  },
+  "gpu": "NVIDIA H100 80GB HBM3, 81089 MiB",
+  "base": {
+    "seconds": 48.132,
+    "exit": 0,
+    "sha256": "14d8edf60711ad899042e3ba09f2cec98c8cce1fb198e5e144c0ac07dfa0a662",
+    "inputs": "ccd9e9b4745715c83ff74b6cd4219c10c8471e4a8f98f1f5bcf272f7dff29e9c"
+  },
+  "change": {
+    "seconds": 44.552,
+    "exit": 0,
+    "sha256": "14d8edf60711ad899042e3ba09f2cec98c8cce1fb198e5e144c0ac07dfa0a662",
+    "inputs": "ccd9e9b4745715c83ff74b6cd4219c10c8471e4a8f98f1f5bcf272f7dff29e9c"
+  }
+}
