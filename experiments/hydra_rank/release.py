@@ -90,14 +90,21 @@ class Gemma:
         return self.processor.tokenizer(texts, add_special_tokens=False, padding=True, return_tensors="pt").to("cuda")
 
     @torch.inference_mode()
-    def predict(self, items, *, three_way=False):
+    def predict(self, items, *, three_way=False, actions=None):
         result = []
 
-        # Reproject just the four action rows in FP32 to avoid BF16 output ties.
+        indices = self.labels
+        if actions:
+            ids = [self.processor.tokenizer.encode(x, add_special_tokens=False) for x in actions]
+            if len({tuple(x) for x in ids if len(x) == 1}) != len(actions):
+                raise ValueError("Expected distinct single-token actions")
+            indices = torch.tensor([x[0] for x in ids], device="cuda")
+
+        # Reproject only the requested action rows in FP32 to avoid BF16 output ties.
         def capture(module, args):
             hidden = args[0][:, -1, :].float()
-            weight = module.weight.index_select(0, self.labels).float()
-            bias = None if module.bias is None else module.bias.index_select(0, self.labels).float()
+            weight = module.weight.index_select(0, indices).float()
+            bias = None if module.bias is None else module.bias.index_select(0, indices).float()
             result.append(self.transform.scale_logits(torch.nn.functional.linear(hidden, weight, bias)))
 
         handle = self.model.get_output_embeddings().register_forward_pre_hook(capture)
@@ -107,7 +114,7 @@ class Gemma:
         finally:
             handle.remove()
         logits = torch.cat(result)
-        if logits.shape != (len(items), 4) or not torch.isfinite(logits).all():
+        if logits.shape != (len(items), len(indices)) or not torch.isfinite(logits).all():
             raise ValueError("Invalid logits")
         return (logits[:, :3] if three_way else logits).argmax(-1).tolist()
 

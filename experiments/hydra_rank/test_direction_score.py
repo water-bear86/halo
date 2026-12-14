@@ -38,3 +38,11 @@ def test_state_and_side():
     assert [f["market"] for f in fills[:3]] == ["ETH", "ZEC", "BTC"]
     cash = portfolio(cases, outcomes, dict.fromkeys(cases, "skip"))
     assert not cash["fills"] and cash["summary"]["usd"] == 0
+
+
+def test_semantic_actions_have_no_letter_mapping():
+    cases, _ = sample()
+    for seed in SEEDS:
+        for _, mapping, text in examples(cases, seed, words=True):
+            assert mapping == ("long", "short", "skip")
+            assert "one word" in text and "A. " not in text

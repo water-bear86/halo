@@ -163,7 +163,16 @@ def order_for(key, seed):
     return ACTIONS[start:] + ACTIONS[:start]
 
 
-def prompt(signal, order):
+def prompt(signal, order, *, words=False):
+    if words:
+        return (
+            "Assess potential momentum using signed changes, volume and rejection evidence. Enter in 15 minutes for up to eight bars. Seek positive net P&L after 15 bps costs.\n"
+            + signal.text()
+            + "\n"
+            + "Answer with one word ("
+            + ", ".join(order)
+            + "). Choose skip when neither side has an edge."
+        )
     return (
         "Choose long, short or skip from momentum, volume and exhaustion evidence. "
         "Seek positive net P&L after 15 bps round trip. Enter in 15 minutes, exit within eight bars. "
@@ -205,7 +214,7 @@ def label_for(outcomes):
     return "long" if a > b else "short"
 
 
-def build(folder, target):
+def build(folder, target, *, words=False):
     rows = []
     counts = dict.fromkeys(ACTIONS, 0)
     seen = set()
@@ -222,8 +231,8 @@ def build(folder, target):
             rows.append(
                 {
                     "prompt": [
-                        {"role": "user", "content": prompt(sig, order)},
-                        {"role": "assistant", "content": "ABC"[order.index(action)]},
+                        {"role": "user", "content": prompt(sig, order, words=words)},
+                        {"role": "assistant", "content": action if words else "ABC"[order.index(action)]},
                     ]
                 }
             )
@@ -235,4 +244,4 @@ def build(folder, target):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]), Path(sys.argv[2]))
+    build(Path(sys.argv[1]), Path(sys.argv[2]), words=sys.argv[3:] == ["--words"])

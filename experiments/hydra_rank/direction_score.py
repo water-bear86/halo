@@ -33,14 +33,14 @@ def panel(folder, months):
     return data, cases
 
 
-def examples(cases, seed):
+def examples(cases, seed, *, words=False):
     for key, (_, _, sig) in cases.items():
         if eligible(sig):
             order = order_for(key, seed)
-            yield key, order, prompt(sig, order)
+            yield key, ACTIONS if words else order, prompt(sig, order, words=words)
 
 
-def save_inputs(cases, path, fit_texts):
+def save_inputs(cases, path, fit_texts, *, words=False):
     seen = set()
     with path.open("x") as f:
         for key, (_, _, sig) in cases.items():
@@ -51,7 +51,11 @@ def save_inputs(cases, path, fit_texts):
                 seen.add(text)
                 f.write(
                     json.dumps(
-                        {"key": key, "signal": asdict(sig), "inputs": [prompt(sig, order_for(key, s)) for s in SEEDS]}
+                        {
+                            "key": key,
+                            "signal": asdict(sig),
+                            "inputs": [prompt(sig, order_for(key, s), words=words) for s in SEEDS],
+                        }
                     )
                     + "\n"
                 )
