@@ -2,6 +2,9 @@
 
 Track `ft-gemma` · Team lead @water-bear86 · Modal · Intended public fork branch `hydra-direction`
 
+Public write-up: https://hydra-g4.lovable.app
+X post: https://x.com/AngusDurrie/status/2132311785231581215
+
 We fitted a new LoRA on `google/gemma-4-E2B-it` to choose long, short or skip from signed indicators. The model controls direction. The simulator enforces risk and settlement. The first attempt collapsed to letter C. We retrained with direct action words and a smaller learning rate.
 
 On 1292 July market-hours, mean three-class recall was 33.06861348528015% for stock and 36.643960518073996% for tuned, with the same three option orders on each side. The tuned portfolio failed the separate requirement to trade more without increasing cumulative losing bps. These hypothetical spot replays omit borrowing, order books and funding. See [the protocol](../human-docs/hydra-direction.md) for the split and definitions.
